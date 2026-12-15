@@ -29,15 +29,8 @@ nav a[aria-current]:after{content:"";height:2px;border-radius:3px;background:var
 .hero{text-align:center;padding:clamp(46px,5.1vw,78px) 0 0}
 h1{font-size:clamp(30px,4.57vw,56px);font-weight:765;line-height:1.113;letter-spacing:-.052em;text-wrap:balance;color:#142133}
 h1 span{color:var(--teal);background:linear-gradient(112deg,#038575 10%,#117789 67%,#22639a);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-sup{font-size:.64em;line-height:0;vertical-align:super;font-weight:550;margin-left:1px}
 .authors{display:flex;flex-wrap:wrap;justify-content:center;gap:10px clamp(13px,1.45vw,23px);margin:29px auto 13px;font-weight:560;font-size:clamp(16px,1.39vw,18px);letter-spacing:-.025em;color:#086d72;line-height:1.45}
-.authors span,.institutions span{display:inline-block}
-.authors sup{color:#28767a}
-.institutions{font-size:clamp(13px,1.19vw,15px);line-height:1.7;letter-spacing:-.013em;color:#46566a}
-.institutions span{margin:0 7px}
-.institutions sup{margin-right:2px}
-.credits{font-size:12.5px;color:#6d7887;margin-top:10px}
-.credits sup{font-size:11px;vertical-align:baseline}
+.authors span{white-space:nowrap}
 .actions{justify-content:center;gap:10px;margin-top:26px}
 .actions a{justify-content:center;gap:8px;background:var(--ink);font-size:15px;font-weight:550;color:white;border-radius:40px;padding:0 21px;height:44px;box-shadow:0 2px 4px #0b223614;transition:background .18s,transform .18s}
 .actions a:first-child{background:var(--teal)}
@@ -119,8 +112,6 @@ nav{display:none}
 .hero{padding-top:38px}
 h1{font-size:4.65vw}
 .authors{font-size:15px;margin-top:23px}
-.institutions{font-size:13px}
-.institutions br{display:none}
 .clips strong{font-size:15px}
 .screen{border-radius:12px}
 .expand{width:28px;height:28px;bottom:8px;right:8px;font-size:12px}
@@ -133,9 +124,6 @@ h1{font-size:4.65vw}
 h1{font-size:clamp(28px,7.45vw,38px);line-height:1.125;letter-spacing:-.044em}
 h1 br{display:none}
 .authors{gap:6px 13px;font-size:14.5px;max-width:430px}
-.institutions{font-size:12px;line-height:1.55}
-.institutions span{margin:0 3px}
-.credits{font-size:11.5px}
 .actions{gap:6px;margin-top:21px}
 .actions a{font-size:13px;gap:5px;height:38px;padding-inline:12px}
 .clips{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:12px;margin-inline:calc(-1 * var(--pad));padding-inline:var(--pad);scroll-padding:var(--pad)}
@@ -181,7 +169,6 @@ footer .wrap{justify-content:center;flex-wrap:wrap;font-size:13px}
 #dots button:after{content:"";background:#c4d4d6;width:7px;height:7px;border-radius:8px;transition:width .2s ease}
 #dots button[aria-pressed=true]:after{background:var(--teal);width:20px}
 .actions a{padding-inline:clamp(7px,2.65vw,14px)}
-.institutions span{max-width:100%}
 }
 @media(max-width:365px){
 :root{--pad:13px}
