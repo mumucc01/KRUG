@@ -2,7 +2,7 @@
 :root{
   --navh:78px; --frame:min(89.6vw,1512px); --hero-ink:#11232a;
   --accent:#037f78; --low:#405658; --hair:rgba(15,64,66,.16); --glass:#ffffff72;
-  --paper:#f9faf8; --sh:max(635px,calc(100svh - var(--navh)));
+  --paper:#f9faf8;
   --serif:"Times New Roman",Times,serif; scroll-padding-top:var(--navh);
 }
 body{isolation:isolate}
@@ -21,8 +21,8 @@ header:not(.scrolled) :is(.wordmark,nav){color:var(--hero-ink)}
 .topbar .labs{gap:18px}
 .topbar:after{content:"";height:1px;background:var(--hair);position:absolute;bottom:0;left:0;right:0}
 .scrolled .topbar:after{opacity:0}
-#study{position:relative;min-height:var(--sh);color:var(--hero-ink);background:var(--paper);}
-.stage{position:relative;overflow:hidden;min-height:var(--sh);display:flex;flex-direction:column;isolation:isolate}
+#study{position:relative;color:var(--hero-ink);background:var(--paper);}
+.stage{position:relative;overflow:hidden;display:flex;flex-direction:column;isolation:isolate}
 .backdrop,.world,#space,.poster{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .world{z-index:-1}
 .backdrop{z-index:-2;background:
@@ -68,7 +68,7 @@ header:not(.scrolled) :is(.wordmark,nav){color:var(--hero-ink)}
 #study[data-still] #orbit{visibility:hidden}
 #demos{margin-top:clamp(42px,7vw,108px)}
 @media(min-width:901px) and (max-height:735px){
-  :root{--navh:64px;--sh:max(553px,calc(100svh - var(--navh)))}
+  :root{--navh:64px}
   .inside{padding:16px 0}.copy{padding:16px 0}.art-tools{bottom:0}
 }
 @media(max-width:1080px){
@@ -78,7 +78,8 @@ header:not(.scrolled) :is(.wordmark,nav){color:var(--hero-ink)}
   #modes button{padding:0 11px}
 }
 @media(max-width:900px){
-  :root{--navh:60px;--sh:max(690px,calc(100svh - var(--navh)));--frame:min(90vw,620px)}
+  :root{--navh:60px;--frame:min(90vw,620px)}
+  .stage{min-height:max(690px,calc(100svh - var(--navh)))}
   .topbar nav{display:none}
   .topbar .wordmark img{width:clamp(104px,30vw,120px)}.topbar .labs{gap:13px}
   .inside{display:flex;flex-direction:column;justify-content:center;padding:clamp(26px,4svh,50px) 0 8px}
