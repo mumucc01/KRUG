@@ -1,1 +1,190 @@
-# KRUG
+<h1 align="center">KRUG</h1>
+
+<p align="center"><strong>Distilling World Understanding from Video Generators for Robot Control</strong></p>
+
+<p align="center">
+  Zhijing Cheng<sup>1,2,*</sup> · Xuancheng Zhang<sup>2,*</sup> · Jizhe Wang<sup>3</sup> · Qianying Tang<sup>4</sup> · Xuetao Liu<sup>5</sup> · Yu Liu<sup>2</sup> · Xun Yang<sup>1,†</sup>
+</p>
+
+<p align="center">
+  <sup>1</sup>University of Science and Technology of China &nbsp; <sup>2</sup>Li Auto Inc. &nbsp; <sup>3</sup>Harbin Institute of Technology<br>
+  <sup>4</sup>Beijing Jiaotong University &nbsp; <sup>5</sup>Beijing University of Technology<br>
+  <sup>*</sup>Equal contribution &nbsp; <sup>†</sup>Corresponding author
+</p>
+
+<p align="center">
+  <a href="#setup">Setup</a> &nbsp;·&nbsp;
+  <a href="#data-preparation">Data</a> &nbsp;·&nbsp;
+  <a href="#training">Training</a> &nbsp;·&nbsp;
+  <a href="#robotwin-evaluation">Evaluation</a> &nbsp;·&nbsp;
+  <a href="docs/environment.md">Environment guide</a>
+</p>
+
+**KRUG** teaches a video generator to predict depth, surface normals, segmentation and optical flow. During training, the same action queries retrieve features from a multimodal teacher and an RGB student. **World-to-Action Distillation (W2AD)** aligns those features so the deployed policy can use RGB as its only visual input.
+
+<p align="center">
+  <img src="docs/images/overview.png" width="840" alt="An expert predicts four auxiliary modalities. Distillation transfers their information to a jointly trained RGB video generator and action expert.">
+</p>
+
+### Results
+
+The paper reports the following average task success rates. This repository provides training scripts and a RoboTwin 2.0 evaluation adapter.
+
+| RoboTwin 2.0 · Clean | RoboTwin 2.0 · Randomized | DexJoCo · rand-obj | Galaxea R1 Lite · 5 tasks |
+|:---:|:---:|:---:|:---:|
+| **92.76%** | **91.82%** | **60.4%** | **76%** |
+
+![Real robot, RoboTwin and DexJoCo rollouts from the paper](docs/images/rollouts.png)
+
+## Project structure
+
+```text
+KRUG/
+├── krug/
+│   ├── models/              # World experts, Action Expert and W2AD
+│   ├── training/            # Data loader, training loop and model export
+│   ├── wan/                 # Video backbone and VAE
+│   └── utils/               # Feature readout and flow schedules
+├── configs/                 # One JSON configuration per training phase
+├── evaluation/robotwin/     # RGB policy adapter for RoboTwin 2.0
+├── scripts/                 # Installation, training and evaluation launchers
+├── tools/                   # Task text encoding and evaluation summaries
+├── docs/                    # Environment and data guides
+├── requirements.txt
+└── setup_env.sh
+```
+
+## Setup
+
+### 1. Install the environment
+
+Use Linux and a CUDA GPU with BF16 support. Run the following commands from the repository root. The [environment guide](docs/environment.md) covers PyTorch wheels, multi-node training and simulator dependencies.
+
+```bash
+conda create -n krug python=3.10 -y
+conda activate krug
+bash scripts/install_env.sh
+```
+
+### 2. Configure paths
+
+[setup_env.sh](setup_env.sh) defaults to `data/`, `weights/Wan2.2-TI2V-5B/` and `runs/` under the repository root. To use other locations, set these variables before sourcing the file.
+
+```bash
+export DATA_ROOT="$PWD/data"
+export WAN_ROOT="$PWD/weights/Wan2.2-TI2V-5B"
+export RUN_ROOT="$PWD/runs"
+source setup_env.sh
+```
+
+### 3. Prepare the video backbone
+
+Place the original [Wan2.2-TI2V-5B](https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B/tree/main) files under `$WAN_ROOT`. Keep the native shard index, VAE, UMT5 encoder and tokenizer together as shown in the [asset layout](docs/environment.md#wan-assets). Encode the five modality prompts once before training.
+
+```bash
+bash scripts/prepare_tasks.sh
+```
+
+## Data preparation
+
+Create one JSONL manifest per phase. Each row names a local safetensors clip and its target modality. See [the data guide](docs/data.md) for the exact tensor keys, temporal sampling and camera layout.
+
+```text
+data/
+├── stage1.jsonl            # Single-view video and language instructions
+├── action_query.jsonl      # Multimodal targets with robot states and actions
+├── distilling.jsonl        # Synchronized RGB and auxiliary targets
+└── clips/
+    ├── 00001.safetensors
+    └── ...
+```
+
+A depth example in `stage1.jsonl` looks like this.
+
+```json
+{"file":"clips/00001.safetensors","modality_id":1,"instruction":"Place the cup on the coaster."}
+```
+
+The loader expects prepared clips. Raw video annotation and benchmark data collection are separate preprocessing steps.
+
+## Training
+
+The paper has two stages. Stage 2 runs in two phases, so there are **three launchers**. Each reads the preceding phase's local output automatically.
+
+| Phase | What updates | Losses | Settings |
+|---|---|---|---|
+| 1 · World understanding | Video expert and task projection | Target video flow matching | [stage1.json](configs/stage1.json) |
+| 2a · Action-query tuning | Action Expert | Video and action flow matching | [action_query.json](configs/action_query.json) |
+| 2b · W2AD | RGB student and Action Expert | RGB, action and feature alignment | [distilling.json](configs/distilling.json) |
+
+### Run all three phases
+
+```bash
+source setup_env.sh
+export NPROC=8                  # GPUs per node
+DRY_RUN=1 bash scripts/train_all.sh
+bash scripts/train_all.sh
+```
+
+The first command with `DRY_RUN=1` prints the launch commands without loading models or starting training. The second runs all three phases in sequence.
+
+### Run one phase at a time
+
+Use these commands when training phases on different machines or selecting an intermediate model. The step counts below are example budgets. All phases must share the same run directory.
+
+```bash
+source setup_env.sh
+export NPROC=8
+export S1_STEPS=22500 AQT_STEPS=50000 W2AD_STEPS=50000
+
+# Stage 1 · Learn five video targets from modality instructions.
+bash scripts/train_stage1.sh
+
+# Stage 2a · Freeze the world expert and tune action queries.
+bash scripts/train_action_query.sh
+
+# Stage 2b · Distill auxiliary knowledge into the RGB policy.
+bash scripts/train_w2ad.sh
+```
+
+The Stage 1 export contains the backbone and a companion file with task conditioning. Keep both files together. Stage 2a reads the combined model. Stage 2b reads the tuned model and its matching Stage 1 conditioning. The final policy is saved under `$RUN_ROOT/distilling/`.
+
+See [training options](docs/environment.md#training-options) for custom paths, learning rates and distributed training.
+
+## RoboTwin evaluation
+
+Use the [RoboTwin 2.0 stable branch](https://github.com/RoboTwin-Platform/RoboTwin/tree/stable_2.0) with the [simulator and assets installed](docs/environment.md#robotwin-20). The policy takes three RGB views, the current joint positions and an instruction. It predicts 16 joint-position targets per call. Inference uses the student and Action Expert without the teacher.
+
+### Connect the policy once
+
+```bash
+export ROBOTWIN="$HOME/RoboTwin"
+source setup_env.sh
+ln -s "$KRUG_ROOT/evaluation/robotwin" "$ROBOTWIN/policy/KRUG"
+```
+
+### Evaluate one task
+
+```bash
+bash scripts/eval_robotwin.sh adjust_bottle demo_clean
+bash scripts/eval_robotwin.sh adjust_bottle demo_randomized
+```
+
+### Evaluate all 50 tasks
+
+```bash
+SEED=0 bash scripts/eval_robotwin.sh all both
+```
+
+Use `both` for both settings or choose one setting to shorten the run. The launcher evaluates tasks sequentially and writes each result as it completes.
+
+| File under `$RUN_ROOT/eval/<run_id>/` | Contents |
+|---|---|
+| `tasks.csv` | One row per task and setting, including the seed and success rate (%) |
+| `summary.json` | Number of tasks and mean success rate (%) for each completed setting |
+
+The simulator also keeps its original episode outputs under `$ROBOTWIN/eval_result/`. The [evaluation guide](docs/environment.md#evaluation-options) explains how to select a different locally trained policy.
+
+## Acknowledgments
+
+We thank the authors of [Wan2.2](https://github.com/Wan-Video/Wan2.2), [Motus](https://github.com/thu-ml/Motus), [DiffSynth-Studio](https://github.com/modelscope/DiffSynth-Studio) and [RoboTwin](https://github.com/RoboTwin-Platform/RoboTwin) for their work. See [third-party notices](THIRD_PARTY.md) for source attribution.

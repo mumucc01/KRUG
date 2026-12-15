@@ -1,0 +1,38 @@
+{
+  "learning_rate": 5e-05,
+  "weight_decay": 0.01,
+  "optimizer_betas": [
+    0.9,
+    0.95
+  ],
+  "gradient_clip_norm": 0.5,
+  "video_train_schedule_shift": 5.0,
+  "action_train_schedule_shift": 5.0,
+  "task_probabilities": [
+    4,
+    2,
+    2,
+    2,
+    2
+  ],
+  "timestep_sample_method": "uniform",
+  "sigmoid_scale": 1.0,
+  "min_t": 0.0,
+  "max_t": 1.0,
+  "video_loss_weight": 1.0,
+  "action_loss_weight": 1.0,
+  "batch_size": 1,
+  "save_every": 5000,
+  "schedule": "linear",
+  "warmup_steps": 1000,
+  "total_steps": 5000000,
+  "start_factor": 1e-06,
+  "peak_factor": 0.99,
+  "end_factor": 0.4,
+  "backbone_learning_rate": 1e-05,
+  "layer_sampling_seed": 20260820,
+  "valid_patch_min_fraction": 0.999,
+  "zero_until_step": 0,
+  "warmup_end_step": 2000,
+  "lambda_what_max": 0.05
+}

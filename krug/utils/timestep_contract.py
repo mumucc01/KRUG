@@ -1,0 +1,2 @@
+from __future__ import annotations
+ASYMMETRIC_TIMESTEP_MODE = 'teacher_ti2v_student_shared_all_video_tokens'

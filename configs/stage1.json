@@ -1,0 +1,19 @@
+{
+  "learning_rate": 5e-05,
+  "weight_decay": 0.01,
+  "optimizer_betas": [
+    0.9,
+    0.95
+  ],
+  "gradient_clip_norm": 0.5,
+  "video_train_schedule_shift": 5.0,
+  "task_projection_lr_multiplier": 1.0,
+  "batch_size": 2,
+  "save_every": 1500,
+  "schedule": "cosine",
+  "warmup_steps": 625,
+  "total_steps": 100000,
+  "start_factor": 0.2,
+  "peak_factor": 1.0,
+  "end_factor": 0.02
+}
