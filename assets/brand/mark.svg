@@ -1,5 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
-<path d="M1 27 20 17l19 10-19 11Z" fill="#104b59"/>
-<path d="M1 20 20 10l19 10-19 11Z" fill="#099884" stroke="white" stroke-width="1.4"/>
-<path d="M1 13 20 2l19 11-19 11Z" fill="#3bceb0" stroke="white" stroke-width="1.4"/>
-<path d="m20 2 19 11-19 11Z" fill="#0c9d8b"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56">
+  <title>KRUG</title>
+  <rect width="56" height="56" rx="12" fill="#10252c"/>
+  <g fill="#fff" transform="translate(9.5 7)">
+    <path d="M0 2H9.6V19.12L12.67 15.68L20.15 19.5L36.9 42H25.05L13.55 26.35L9.6 30.55V42H0Z"/>
+  <path fill="#5ce1cc" d="M10.91 17.68L23.85 3.06A5.1 5.1 0 0 1 27.68 1.3H36.9L17.88 23.51A4.545 4.545 0 1 1 10.91 17.68Z"/> <circle cx="14.42" cy="20.66" r="2.42" fill="#10252c"/>
+  </g>
+</svg>

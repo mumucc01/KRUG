@@ -9,10 +9,14 @@
 <meta property="og:title" content="KRUG · Distilling World Understanding from Video Generators for Robot Control">
 <meta property="og:description" content="World-to-Action Distillation for RGB robot policies. Explore the method, rollouts and results.">
 <meta property="og:type" content="website">
-<link rel="icon" href="assets/brand/mark.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="assets/brand/hanoi.png?v=4" sizes="96x96" type="image/png">
+
 <link rel="stylesheet" href="style.css">
 <script src="page.js" defer></script>
+<link rel="stylesheet" href="motion/bubble.css">
+<script src="motion/scene.js" defer></script>
+<script src="motion/bubble.js" defer></script>
+<script src="motion/interact.js" defer></script>
 </head>
 <body id="top">
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -27,14 +31,24 @@
 </svg>
 <a class="skip" href="#abstract">Skip to abstract</a>
 <header><div class="topbar wrap">
-<a class="wordmark" href="#top"><img width="36" height="36" src="assets/brand/mark.svg" alt="">KRUG</a>
-<nav aria-label="Research sections"><a href="#demos">Demos</a><a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#results">Results</a><a href="#predictions">Predictions</a><a href="#real">Real robot</a></nav>
+<a class="wordmark" href="#top"><img width="592" height="186" src="assets/brand/krug-hanoi.webp?v=4" alt="KRUG"></a>
+<nav aria-label="Research sections"><a href="#demos">Demos</a><a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#results">Results</a><a href="#real">Real robot</a></nav>
 <div class="labs"><img src="assets/brand/liauto_logo.png" alt="Li Auto"><img src="assets/brand/ustc-emblem.jpg" alt="USTC"></div>
 </div></header>
 <main>
-<section class="hero wrap" aria-labelledby="title">
-<h1 id="title">Distilling <span>World Understanding</span><br> from Video Generators for Robot Control</h1>
-<div class="authors">
+<section id="study" aria-labelledby="title">
+  <div class="stage">
+    <div class="backdrop" aria-hidden="true"></div>
+    <div class="world" aria-hidden="true">
+      <canvas id="space"></canvas>
+      <div class="poster"></div>
+    </div>
+    <div class="inside">
+      <div class="copy">
+        <div class="cover">
+          <p class="overline"><i></i>World-to-Action Distillation</p>
+          <h1 id="title">Distilling<br> <em>World Understanding</em><br> from Video Generators<br> for Robot Control</h1>
+          <div class="authors">
 <span>Zhijing Cheng</span>
 <span>Xuancheng Zhang</span>
 <span>Jizhe Wang</span>
@@ -46,23 +60,44 @@
 <a href="https://github.com/mumucc01/KRUG" target="_blank" rel="noopener"><svg><use href="#git"/></svg>Code</a>
 <a href="assets/video/supplementary.mp4" data-full-video><svg><use href="#play"/></svg>Video</a>
 </div>
+        </div>
+      </div>
+      <div class="illustration">
+        <div class="workbench" role="group" aria-label="3D illustration">
+          <div id="orbit" role="group" tabindex="0" aria-label="Move the bubble over the robot with the pointer or arrow keys. Drag to rotate the model. Press Home to reset."></div>
+          <div class="art-tools">
+            <button id="run-scene" aria-label="Pause motion" title="Pause motion"><svg><use href="#pause"/></svg></button>
+            <div id="modes" role="group" aria-label="Views change every 1.5 seconds. Select one to hold it, then select it again to resume.">
+              <button aria-pressed="true">Depth</button>
+              <button aria-pressed="false" aria-label="Surface normals">Normals</button>
+              <button aria-pressed="false">Segmentation</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="tray">
+      <a class="explore" href="#demos"><svg viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></svg><span>Robot demos</span></a>
+      <span class="aside"><svg viewBox="0 0 24 24"><path d="M8 8 4 12l4 4m8-8 4 4-4 4M4 12h16"/></svg><span>Move the bubble · Drag to rotate</span></span>
+    </div>
+  </div>
 </section>
-<section class="reel wrap" id="demos" aria-label="Selected robot rollouts">
+<section class="reel wrap" id="demos" aria-label="Robot demonstrations">
 <div class="clips">
 <figure><button class="screen" type="button" aria-label="Enlarge the Galaxea bowl stacking video">
 <video loop muted playsinline poster="assets/video/bowl.jpg" src="assets/video/bowl.mp4" preload="metadata" aria-label="The Galaxea gripper lifts the left bowl and stacks it on the right bowl, shown at five times speed."></video>
 <span class="expand"><svg><use href="#expand"/></svg></span></button>
 <figcaption><strong>Galaxea R1 Lite</strong><span>Stack the bowls · 5×</span></figcaption></figure>
-<figure><button class="screen" type="button" aria-label="Enlarge the RoboTwin can placement video">
-<video loop muted playsinline poster="assets/video/basket.jpg" src="assets/video/basket.mp4" preload="metadata" aria-label="A simulated robot places a can in a yellow basket."></video>
+<figure><button class="screen" type="button" aria-label="Enlarge the RoboTwin Clean pot lifting demonstration">
+<video loop muted playsinline poster="assets/video/lift-pot.jpg" src="assets/video/lift-pot.mp4" preload="metadata" aria-label="RoboTwin 2.0 Clean dataset replay. Two grippers grasp the handles and lift a lidded pot together."></video>
 <span class="expand"><svg><use href="#expand"/></svg></span></button>
-<figcaption><strong>RoboTwin 2.0</strong><span>Place the can in the basket</span></figcaption></figure>
+<figcaption><strong>RoboTwin 2.0</strong><span>Lift the pot · Clean</span></figcaption></figure>
 <figure><button class="screen" type="button" aria-label="Enlarge the DexJoCo Tower of Hanoi video">
 <video loop muted playsinline poster="assets/video/hanoi.jpg" src="assets/video/hanoi.mp4" preload="metadata" aria-label="Two simulated robot hands rearrange pieces on a Tower of Hanoi board."></video>
 <span class="expand"><svg><use href="#expand"/></svg></span></button>
 <figcaption><strong>DexJoCo</strong><span>Tower of Hanoi</span></figcaption></figure>
 </div>
-<div id="dots" role="group" aria-label="Select a rollout">
+<div id="dots" role="group" aria-label="Select a robot demonstration">
 <button aria-label="Show Galaxea R1 Lite" aria-pressed="true"></button>
 <button aria-label="Show RoboTwin 2.0" aria-pressed="false"></button>
 <button aria-label="Show DexJoCo" aria-pressed="false"></button>
@@ -85,9 +120,10 @@
 <a href="assets/figures/pipe_below.png"><img loading="lazy" width="2150" height="784" src="assets/figures/pipe_below.png" alt="World-to-Action Distillation uses the same action queries to read from the frozen teacher and trainable RGB student."><span class="expand"><svg><use href="#expand"/></svg></span></a>
 </figure></article>
 </section>
-<section id="results"><div class="section wash"><div class="wrap">
-<h2>Results</h2>
-<p class="intro">Average task success rates reported in the paper. Higher is better.</p>
+<section id="results" class="section wash" aria-labelledby="results-title">
+<div class="wrap">
+<h2 id="results-title">Results</h2>
+<p class="intro">Compare average task success rates across benchmarks or <a href="#predictions">view multimodal predictions</a>.</p>
 <div class="switcher" role="group" aria-label="Choose a benchmark">
 <button aria-pressed="true" data-panel="robotwin">RoboTwin 2.0</button>
 <button aria-pressed="false" data-panel="dexjoco">DexJoCo</button>
@@ -103,7 +139,7 @@
 <div class="charts"><div data-chart="real"></div><div data-chart="tasks"></div></div>
 <p>For real-world post-training, the policy uses RGB observations, robot states, instructions and actions. The five tasks correspond to the rollouts in the <a href="#real">real robot section</a>.</p></div>
 </div>
-<section class="section" id="predictions"><div class="wrap">
+<div class="wrap" id="predictions">
 <h3 class="result-title">Multimodal predictions</h3>
 <p class="intro">Given one RGB frame and a task instruction, our fine-tuned Wan model predicts depth, surface normals, segmentation, and optical flow. Select a modality to compare the first eight predictions with the corresponding ground-truth RGB frames.</p>
 <div class="prediction-group" role="group" aria-labelledby="prediction-source">
@@ -137,15 +173,14 @@
 <div class="scrub"><button type="button" id="motion-scale-wan" class="toggle" aria-label="Play Moving a mouse onto a scale predictions"><svg><use href="#play"/></svg><span>Play</span></button><input class="frame" id="frame-scale-wan" type="range" value="1" step="1" min="1" max="8" aria-label="Moving a mouse onto a scale prediction frame"><output class="time" for="frame-scale-wan">Frame 1 / 8</output></div>
 </article>
 </div>
-</div></section>
 </div>
+</section>
 <section class="section wrap" id="real">
-<h3 class="result-title">Real-world rollouts</h3>
+<h2 class="result-title">Real-world rollouts</h2>
 <p class="intro">The Galaxea R1 Lite executes five manipulation tasks. Each pair shows two runs at 7× speed.</p>
 <div class="choices" role="group" aria-label="Choose a real robot task"><button aria-pressed="true" data-key="tissue" data-instruction="Put tissue pack into drawer and close it."><img loading="lazy" width="160" height="90" src="assets/real/tissue-1.jpg" alt=""><span>Tissue to Drawer</span></button><button aria-pressed="false" data-key="bottle" data-instruction="Pick the red bottle and place it into the bin."><img loading="lazy" width="160" height="90" src="assets/real/bottle-1.jpg" alt=""><span>Bottle to Bin</span></button><button aria-pressed="false" data-key="milk" data-instruction="Move the milk carton between baskets."><img loading="lazy" width="160" height="90" src="assets/real/milk-1.jpg" alt=""><span>Transfer Milk</span></button><button aria-pressed="false" data-key="ladles" data-instruction="Stack one water ladle on another."><img loading="lazy" width="160" height="90" src="assets/real/ladles-1.jpg" alt=""><span>Stack Ladles</span></button><button aria-pressed="false" data-key="cup" data-instruction="Pick the cup and place it on the coaster."><img loading="lazy" width="160" height="90" src="assets/real/cup-1.jpg" alt=""><span>Cup to Coaster</span></button></div>
 <div class="realbar"><div class="prompt"><b>Instruction</b><q id="real-instruction" aria-live="polite">Put tissue pack into drawer and close it.</q></div><button type="button" id="playreal" class="toggle" aria-label="Play real robot rollouts"><svg><use href="#play"/></svg><span>Play</span></button></div>
 <div class="pair"><button class="clip" aria-label="Enlarge rollout 1"><video muted playsinline loop preload="none" poster="assets/real/tissue-1.jpg" data-src="assets/real/tissue-1.mp4"></video><span class="counter">Rollout 1</span><span class="expand"><svg><use href="#expand"/></svg></span></button><button class="clip" aria-label="Enlarge rollout 2"><video muted playsinline loop preload="none" poster="assets/real/tissue-2.jpg" data-src="assets/real/tissue-2.mp4"></video><span class="counter">Rollout 2</span><span class="expand"><svg><use href="#expand"/></svg></span></button></div>
-</section>
 </section>
 <!-- Citation reserved for publication. -->
 </main>
