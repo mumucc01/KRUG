@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KRUG — Distilling World Understanding from Video Generators for Robot Control</title>
+<meta name="description" content="KRUG transfers depth, motion and object information from a multimodal video generator into a robot policy that sees only RGB at inference. Watch real and simulated robot rollouts.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="KRUG · Distilling World Understanding from Video Generators for Robot Control">
+<meta property="og:description" content="World-to-Action Distillation for RGB robot policies. Explore the method, rollouts and results.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/brand/mark.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="page.js" defer></script>
+</head>
+<body id="top">
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="git" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .65a11.65 11.65 0 0 0-3.69 22.7c.58.11.8-.25.8-.56v-2.17c-3.24.7-3.93-1.37-3.93-1.37-.53-1.35-1.29-1.71-1.29-1.71-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.21 1.79 1.21 1.04 1.78 2.73 1.27 3.39.97.1-.75.4-1.27.74-1.56-2.59-.3-5.31-1.29-5.31-5.76 0-1.27.46-2.31 1.2-3.13-.12-.3-.52-1.49.12-3.09 0 0 .98-.31 3.2 1.2 1.85-.52 3.94-.52 5.81 0 2.22-1.51 3.19-1.2 3.19-1.2.65 1.6.25 2.79.13 3.09.74.82 1.19 1.86 1.19 3.13 0 4.48-2.73 5.46-5.32 5.75.42.36.79 1.07.79 2.16v3.19c0 .31.21.67.8.56A11.65 11.65 0 0 0 12 .65Z"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.5 15.5 12 10 15.5Z" fill="currentColor" stroke-width="1"/></symbol>
+<symbol id="layers" viewBox="0 0 24 24"><path d="M2 7l10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+<symbol id="left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3.5"/></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+</svg>
+<a class="skip" href="#abstract">Skip to abstract</a>
+<header><div class="topbar wrap">
+<a class="wordmark" href="#top"><img width="36" height="36" src="assets/brand/mark.svg" alt="">KRUG</a>
+<nav aria-label="Research sections"><a href="#demos">Demos</a><a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#results">Results</a><a href="#predictions">Predictions</a><a href="#real">Real robot</a></nav>
+<div class="labs"><img src="assets/brand/liauto_logo.png" alt="Li Auto"><img src="assets/brand/ustc-emblem.jpg" alt="USTC"></div>
+</div></header>
+<main>
+<section class="hero wrap" aria-labelledby="title">
+<h1 id="title">Distilling <span>World Understanding</span><br> from Video Generators for Robot Control</h1>
+<div class="authors">
+<span>Zhijing Cheng<sup>1,2,*</sup></span>
+<span>Xuancheng Zhang<sup>2,*</sup></span>
+<span>Jizhe Wang<sup>3</sup></span>
+<span>Qianying Tang<sup>4</sup></span>
+<span>Xuetao Liu<sup>5</sup></span>
+<span class="authorpair"><span>Yu Liu<sup>2</sup></span><span>Xun Yang<sup>1,†</sup></span></span>
+</div>
+<p class="institutions"><span><sup>1</sup>University of Science and Technology of China</span> <span><sup>2</sup>Li Auto Inc.</span> <span><sup>3</sup>Harbin Institute of Technology</span><br>
+<span><sup>4</sup>Beijing Jiaotong University</span> <span><sup>5</sup>Beijing University of Technology</span></p>
+<p class="credits"><sup>*</sup> Equal contribution &nbsp; &nbsp; <sup>†</sup> Corresponding author</p>
+<div class="actions">
+<a href="https://github.com/mumucc01/KRUG" target="_blank" rel="noopener"><svg><use href="#git"/></svg>Code</a>
+<a href="assets/video/supplementary.mp4" data-full-video><svg><use href="#play"/></svg>Video</a>
+</div>
+</section>
+<section class="reel wrap" id="demos" aria-label="Selected robot rollouts">
+<div class="clips">
+<figure><button class="screen" type="button" aria-label="Enlarge the Galaxea bowl stacking video">
+<video loop muted playsinline poster="assets/video/bowl.jpg" src="assets/video/bowl.mp4" preload="metadata" aria-label="The Galaxea gripper lifts the left bowl and stacks it on the right bowl, shown at five times speed."></video>
+<span class="expand"><svg><use href="#expand"/></svg></span></button>
+<figcaption><strong>Galaxea R1 Lite</strong><span>Stack the bowls · 5×</span></figcaption></figure>
+<figure><button class="screen" type="button" aria-label="Enlarge the RoboTwin can placement video">
+<video loop muted playsinline poster="assets/video/basket.jpg" src="assets/video/basket.mp4" preload="metadata" aria-label="A simulated robot places a can in a yellow basket."></video>
+<span class="expand"><svg><use href="#expand"/></svg></span></button>
+<figcaption><strong>RoboTwin 2.0</strong><span>Place the can in the basket</span></figcaption></figure>
+<figure><button class="screen" type="button" aria-label="Enlarge the DexJoCo Tower of Hanoi video">
+<video loop muted playsinline poster="assets/video/hanoi.jpg" src="assets/video/hanoi.mp4" preload="metadata" aria-label="Two simulated robot hands rearrange pieces on a Tower of Hanoi board."></video>
+<span class="expand"><svg><use href="#expand"/></svg></span></button>
+<figcaption><strong>DexJoCo</strong><span>Tower of Hanoi</span></figcaption></figure>
+</div>
+<div id="dots" role="group" aria-label="Select a rollout">
+<button aria-label="Show Galaxea R1 Lite" aria-pressed="true"></button>
+<button aria-label="Show RoboTwin 2.0" aria-pressed="false"></button>
+<button aria-label="Show DexJoCo" aria-pressed="false"></button>
+</div>
+<div class="reel-foot"><p><b>KRUG</b> learns from depth, surface normals, segmentation and motion during training. At deployment, RGB is the only visual input.</p>
+<button type="button" id="playback"><svg><use href="#play"/></svg><span>Play clips</span></button></div>
+</section>
+<section id="abstract" class="wash section"><div class="prose">
+<h2>Abstract</h2>
+<p>Video generation models have shown promising results in robot control through future scene generation supported by their implicit understanding of the physical world. However, generating realistic textures does not guarantee an accurate representation of physical properties such as depth and motion, which are important for robot control. To leverage <b>K</b>nowledge for <b>R</b>obot control from the implicit <b>U</b>nderstanding in video <b>G</b>enerators, we propose <strong>KRUG</strong>, a two-stage framework based on generation as understanding. To activate this implicit world understanding, we apply multimodal instruction tuning to a pretrained video generator using a small amount of multimodal data, yielding a single World Understanding Expert that generates depth, surface normals, segmentation masks, or optical flow conditioned on modality-specific instructions. The challenge is to transfer this understanding to a student policy that uses RGB as its only visual input. We introduce <strong>World-to-Action Distillation (W2AD)</strong>, which uses the expert as a frozen teacher and aligns features retrieved from the teacher and student using the same action queries to guide action prediction. For model training, we construct a multimodal embodied AI dataset by annotating RGB videos from nine sources, with 600,000 training clips and over 1,200 hours counted across available modalities. KRUG achieves strong performance on RoboTwin 2.0 and advances the state of the art on DexJoCo with an average success rate of 60.4%.</p>
+</div></section>
+<section class="section wrap" id="method">
+<h2>Method</h2>
+<article class="step"><h3>Stage 1 · World understanding</h3><p>We train a single video generator on clips from nine data sources. Given an RGB observation and a task instruction, it predicts future RGB, depth, surface normals, segmentation masks or optical flow. A modality prompt selects the output.</p>
+<figure class="diagram" id="understanding">
+<a href="assets/figures/pipe_up.png"><img loading="lazy" width="2150" height="721" src="assets/figures/pipe_up.png" alt="Multimodal data collection and instruction tuning with a shared video diffusion transformer."><span class="expand"><svg><use href="#expand"/></svg></span></a>
+</figure></article>
+<article class="step"><h3>Stage 2 · World-to-Action Distillation</h3><p>We first tune the Action Expert while keeping the video expert frozen. The same action queries then read features from the multimodal teacher and the RGB student. We train the student and Action Expert together to predict actions and align the retrieved features.</p>
+<figure class="diagram" id="distillation">
+<a href="assets/figures/pipe_below.png"><img loading="lazy" width="2150" height="784" src="assets/figures/pipe_below.png" alt="World-to-Action Distillation uses the same action queries to read from the frozen teacher and trainable RGB student."><span class="expand"><svg><use href="#expand"/></svg></span></a>
+</figure></article>
+</section>
+<section id="results"><div class="section wash"><div class="wrap">
+<h2>Results</h2>
+<p class="intro">Average task success rates reported in the paper. Higher is better.</p>
+<div class="switcher" role="group" aria-label="Choose a benchmark">
+<button aria-pressed="true" data-panel="robotwin">RoboTwin 2.0</button>
+<button aria-pressed="false" data-panel="dexjoco">DexJoCo</button>
+<button aria-pressed="false" data-panel="galaxea">Real robot</button>
+</div>
+<div class="bench" id="robotwin"><h3>RoboTwin 2.0 <span>50 tasks</span></h3>
+<div class="charts"><div data-chart="clean"></div><div data-chart="random"></div></div>
+<p>KRUG achieves 92.76% in the Clean setting and 91.82% in the Randomized setting.</p></div>
+<div class="bench" id="dexjoco"><h3>DexJoCo <span>11 tasks · rand-obj</span></h3>
+<div class="charts"><div data-chart="dex"></div></div>
+<p>KRUG reaches 60.4% across six single-arm and five bimanual tasks, 4.0 percentage points above DECO. DP-T uses the published average from DexJoCo v1.</p></div>
+<div class="bench" id="galaxea"><h3>Galaxea R1 Lite <span>5 tasks · 10 trials per task</span></h3>
+<div class="charts"><div data-chart="real"></div><div data-chart="tasks"></div></div>
+<p>For real-world post-training, the policy uses RGB observations, robot states, instructions and actions. The five tasks correspond to the rollouts in the <a href="#real">real robot section</a>.</p></div>
+</div>
+<section class="section" id="predictions"><div class="wrap">
+<h3 class="result-title">Multimodal predictions</h3>
+<p class="intro">Given one RGB frame and a task instruction, our fine-tuned Wan model predicts depth, surface normals, segmentation, and optical flow. Select a modality to compare the first eight predictions with the corresponding ground-truth RGB frames.</p>
+<div class="prediction-group" role="group" aria-labelledby="prediction-source">
+<div class="casebar">
+<h4 id="prediction-source" class="source">RoboTwin 2.0</h4>
+<span class="spec">Head camera · 320 × 224</span>
+</div>
+<article class="explorer" aria-labelledby="title-bowls-wan" data-fps="2.7777777777777777" data-layout="5" data-epoch="17">
+<h5 id="title-bowls-wan">Stacking two bowls</h5>
+<div class="prompt"><b>Instruction</b><q>Grab the blue bowl, lift it up, position the curved bowl light blue shade, and stack them.</q></div>
+<div class="streams">
+<video class="sequence" muted playsinline loop preload="none" aria-hidden="true" data-src="assets/predictions/bowls-wan.mp4?v=depth2" poster="assets/predictions/bowls-wan.jpg?v=depth2"></video>
+<button class="modality" aria-label="Enlarge Stacking two bowls GT RGB"><span class="panel"><canvas aria-hidden="true" width="320" height="224"></canvas><span class="expand"><svg><use href="#expand"/></svg></span></span><strong>GT RGB</strong></button><button class="modality" aria-label="Enlarge Stacking two bowls Depth"><span class="panel"><canvas aria-hidden="true" width="320" height="224"></canvas><span class="expand"><svg><use href="#expand"/></svg></span></span><strong>Depth</strong></button><button class="modality" aria-label="Enlarge Stacking two bowls Surface normals"><span class="panel"><canvas aria-hidden="true" width="320" height="224"></canvas><span class="expand"><svg><use href="#expand"/></svg></span></span><strong>Surface normals</strong></button><button class="modality" aria-label="Enlarge Stacking two bowls Segmentation"><span class="panel"><canvas aria-hidden="true" width="320" height="224"></canvas><span class="expand"><svg><use href="#expand"/></svg></span></span><strong>Segmentation</strong></button><button class="modality" aria-label="Enlarge Stacking two bowls Optical flow"><span class="panel"><canvas aria-hidden="true" width="320" height="224"></canvas><span class="expand"><svg><use href="#expand"/></svg></span></span><strong>Optical flow</strong></button>
+</div>
+<div class="scrub"><button type="button" id="motion-bowls-wan" class="toggle" aria-label="Play Stacking two bowls predictions"><svg><use href="#play"/></svg><span>Play</span></button><input class="frame" id="frame-bowls-wan" type="range" value="1" step="1" min="1" max="8" aria-label="Stacking two bowls prediction frame"><output class="time" for="frame-bowls-wan">Frame 1 / 8</output></div>
+</article><article class="explorer" aria-labelledby="title-bin-wan" data-fps="2.7777777777777777" data-layout="5" data-epoch="17">
+<h5 id="title-bin-wan">Emptying a tabletop bin</h5>
+<div class="prompt"><b>Instruction</b><q>Use arm to pick the small tabletop trashbin, pour in bin</q></div>
+<div class="streams">
+<video class="sequence" muted playsinline loop preload="none" aria-hidden="true" data-src="assets/predictions/bin-wan.mp4?v=depth2" poster="assets/predictions/bin-wan.jpg?v=depth2"></video>
+<button class="modality" aria-label="Enlarge Emptying a tabletop bin GT RGB"><span class="panel"><canvas aria-hidden="true" width="320" height="224"></canvas><span class="expand"><svg><use href="#expand"/></svg></span></span><strong>GT RGB</strong></button><button class="modality" aria-label="Enlarge Emptying a tabletop bin Depth"><span class="panel"><canvas aria-hidden="true" width="320" height="224"></canvas><span class="expand"><svg><use href="#expand"/></svg></span></span><strong>Depth</strong></button><button class="modality" aria-label="Enlarge Emptying a tabletop bin Surface normals"><span class="panel"><canvas aria-hidden="true" width="320" height="224"></canvas><span class="expand"><svg><use href="#expand"/></svg></span></span><strong>Surface normals</strong></button><button class="modality" aria-label="Enlarge Emptying a tabletop bin Segmentation"><span class="panel"><canvas aria-hidden="true" width="320" height="224"></canvas><span class="expand"><svg><use href="#expand"/></svg></span></span><strong>Segmentation</strong></button><button class="modality" aria-label="Enlarge Emptying a tabletop bin Optical flow"><span class="panel"><canvas aria-hidden="true" width="320" height="224"></canvas><span class="expand"><svg><use href="#expand"/></svg></span></span><strong>Optical flow</strong></button>
+</div>
+<div class="scrub"><button type="button" id="motion-bin-wan" class="toggle" aria-label="Play Emptying a tabletop bin predictions"><svg><use href="#play"/></svg><span>Play</span></button><input class="frame" id="frame-bin-wan" type="range" value="1" step="1" min="1" max="8" aria-label="Emptying a tabletop bin prediction frame"><output class="time" for="frame-bin-wan">Frame 1 / 8</output></div>
+</article><article class="explorer" aria-labelledby="title-scale-wan" data-fps="2.7777777777777777" data-layout="5" data-epoch="17">
+<h5 id="title-scale-wan">Moving a mouse onto a scale</h5>
+<div class="prompt"><b>Instruction</b><q>Move the mouse with sleek design to the electronicscale with black display screen and leave it there.</q></div>
+<div class="streams">
+<video class="sequence" muted playsinline loop preload="none" aria-hidden="true" data-src="assets/predictions/scale-wan.mp4?v=depth2" poster="assets/predictions/scale-wan.jpg?v=depth2"></video>
+<button class="modality" aria-label="Enlarge Moving a mouse onto a scale GT RGB"><span class="panel"><canvas aria-hidden="true" width="320" height="224"></canvas><span class="expand"><svg><use href="#expand"/></svg></span></span><strong>GT RGB</strong></button><button class="modality" aria-label="Enlarge Moving a mouse onto a scale Depth"><span class="panel"><canvas aria-hidden="true" width="320" height="224"></canvas><span class="expand"><svg><use href="#expand"/></svg></span></span><strong>Depth</strong></button><button class="modality" aria-label="Enlarge Moving a mouse onto a scale Surface normals"><span class="panel"><canvas aria-hidden="true" width="320" height="224"></canvas><span class="expand"><svg><use href="#expand"/></svg></span></span><strong>Surface normals</strong></button><button class="modality" aria-label="Enlarge Moving a mouse onto a scale Segmentation"><span class="panel"><canvas aria-hidden="true" width="320" height="224"></canvas><span class="expand"><svg><use href="#expand"/></svg></span></span><strong>Segmentation</strong></button><button class="modality" aria-label="Enlarge Moving a mouse onto a scale Optical flow"><span class="panel"><canvas aria-hidden="true" width="320" height="224"></canvas><span class="expand"><svg><use href="#expand"/></svg></span></span><strong>Optical flow</strong></button>
+</div>
+<div class="scrub"><button type="button" id="motion-scale-wan" class="toggle" aria-label="Play Moving a mouse onto a scale predictions"><svg><use href="#play"/></svg><span>Play</span></button><input class="frame" id="frame-scale-wan" type="range" value="1" step="1" min="1" max="8" aria-label="Moving a mouse onto a scale prediction frame"><output class="time" for="frame-scale-wan">Frame 1 / 8</output></div>
+</article>
+</div>
+</div></section>
+</div>
+<section class="section wrap" id="real">
+<h3 class="result-title">Real-world rollouts</h3>
+<p class="intro">The Galaxea R1 Lite executes five manipulation tasks. Each pair shows two runs at 7× speed.</p>
+<div class="choices" role="group" aria-label="Choose a real robot task"><button aria-pressed="true" data-key="tissue" data-instruction="Put tissue pack into drawer and close it."><img loading="lazy" width="160" height="90" src="assets/real/tissue-1.jpg" alt=""><span>Tissue to Drawer</span></button><button aria-pressed="false" data-key="bottle" data-instruction="Pick the red bottle and place it into the bin."><img loading="lazy" width="160" height="90" src="assets/real/bottle-1.jpg" alt=""><span>Bottle to Bin</span></button><button aria-pressed="false" data-key="milk" data-instruction="Move the milk carton between baskets."><img loading="lazy" width="160" height="90" src="assets/real/milk-1.jpg" alt=""><span>Transfer Milk</span></button><button aria-pressed="false" data-key="ladles" data-instruction="Stack one water ladle on another."><img loading="lazy" width="160" height="90" src="assets/real/ladles-1.jpg" alt=""><span>Stack Ladles</span></button><button aria-pressed="false" data-key="cup" data-instruction="Pick the cup and place it on the coaster."><img loading="lazy" width="160" height="90" src="assets/real/cup-1.jpg" alt=""><span>Cup to Coaster</span></button></div>
+<div class="realbar"><div class="prompt"><b>Instruction</b><q id="real-instruction" aria-live="polite">Put tissue pack into drawer and close it.</q></div><button type="button" id="playreal" class="toggle" aria-label="Play real robot rollouts"><svg><use href="#play"/></svg><span>Play</span></button></div>
+<div class="pair"><button class="clip" aria-label="Enlarge rollout 1"><video muted playsinline loop preload="none" poster="assets/real/tissue-1.jpg" data-src="assets/real/tissue-1.mp4"></video><span class="counter">Rollout 1</span><span class="expand"><svg><use href="#expand"/></svg></span></button><button class="clip" aria-label="Enlarge rollout 2"><video muted playsinline loop preload="none" poster="assets/real/tissue-2.jpg" data-src="assets/real/tissue-2.mp4"></video><span class="counter">Rollout 2</span><span class="expand"><svg><use href="#expand"/></svg></span></button></div>
+</section>
+</section>
+<!-- Citation reserved for publication. -->
+</main>
+<footer><div class="wrap"><span>KRUG &nbsp;·&nbsp; 2026</span><a href="#top">Back to top <svg><use href="#up"/></svg></a></div></footer>
+<dialog id="viewer" aria-labelledby="viewer-title"><div class="dialogbar"><strong id="viewer-title"></strong><button id="close" aria-label="Close viewer">×</button></div><div id="media"></div></dialog>
+</body>
+</html>
