@@ -11,8 +11,8 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/brand/hanoi.png?v=4" sizes="96x96" type="image/png">
 
-<link rel="stylesheet" href="style.css">
-<script src="page.js" defer></script>
+<link rel="stylesheet" href="style.css?v=rollouts1">
+<script src="page.js?v=rollouts1" defer></script>
 <link rel="stylesheet" href="motion/bubble.css?v=2">
 <script src="motion/scene.js" defer></script>
 <script src="motion/bubble.js" defer></script>
@@ -32,7 +32,7 @@
 <a class="skip" href="#abstract">Skip to abstract</a>
 <header><div class="topbar wrap">
 <a class="wordmark" href="#top"><img width="592" height="186" src="assets/brand/krug-hanoi.webp?v=4" alt="KRUG"></a>
-<nav aria-label="Research sections"><a href="#demos">Demos</a><a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#results">Results</a><a href="#real">Real robot</a></nav>
+<nav aria-label="Research sections"><a href="#demos">Demos</a><a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#results">Results</a><a href="#simulation">Rollouts</a></nav>
 <div class="labs"><img src="assets/brand/liauto_logo.png" alt="Li Auto"><img src="assets/brand/ustc-emblem.jpg" alt="USTC"></div>
 </div></header>
 <main>
@@ -173,6 +173,55 @@
 <div class="scrub"><button type="button" id="motion-scale-wan" class="toggle" aria-label="Play Moving a mouse onto a scale predictions"><svg><use href="#play"/></svg><span>Play</span></button><input class="frame" id="frame-scale-wan" type="range" value="1" step="1" min="1" max="8" aria-label="Moving a mouse onto a scale prediction frame"><output class="time" for="frame-scale-wan">Frame 1 / 8</output></div>
 </article>
 </div>
+</div>
+</section>
+<section id="simulation" class="section wrap" aria-labelledby="sim-title">
+<h2 class="result-title" id="sim-title">Simulation rollouts</h2>
+<div class="sim-grid">
+<article class="sim-group" aria-labelledby="sim-twin">
+<div class="sim-bar">
+  <h3 id="sim-twin">RoboTwin 2.0</h3>
+  <button type="button" class="toggle" aria-label="Play RoboTwin 2.0 rollouts"><svg aria-hidden="true"><use href="#play"/></svg><span>Play</span></button>
+</div>
+<div class="sim-pair">
+<figure>
+  <button class="clip" type="button" aria-label="Enlarge RoboTwin 2.0 Clean rollout: Stack three blocks">
+    <video muted loop playsinline preload="none" poster="assets/rollouts/robotwin-clean-stack-blocks.jpg" data-src="assets/rollouts/robotwin-clean-stack-blocks.mp4" aria-label="Stack the green block on the red block and the blue block on top."></video>
+    <span class="expand" aria-hidden="true"><svg><use href="#expand"/></svg></span>
+  </button>
+  <figcaption><span>Clean</span><strong>Stack three blocks</strong></figcaption>
+</figure>
+<figure>
+  <button class="clip" type="button" aria-label="Enlarge RoboTwin 2.0 Randomized rollout: Pack and lift the basket">
+    <video muted loop playsinline preload="none" poster="assets/rollouts/robotwin-randomized-can-basket.jpg" data-src="assets/rollouts/robotwin-randomized-can-basket.mp4" aria-label="Put the can in the basket, then lift the basket by its handle."></video>
+    <span class="expand" aria-hidden="true"><svg><use href="#expand"/></svg></span>
+  </button>
+  <figcaption><span>Randomized</span><strong>Pack and lift the basket</strong></figcaption>
+</figure>
+</div>
+</article>
+<article class="sim-group" aria-labelledby="sim-dex">
+<div class="sim-bar">
+  <h3 id="sim-dex">DexJoCo</h3>
+  <button type="button" class="toggle" aria-label="Play DexJoCo rollouts"><svg aria-hidden="true"><use href="#play"/></svg><span>Play</span></button>
+</div>
+<div class="sim-pair">
+<figure>
+  <button class="clip" type="button" aria-label="Enlarge DexJoCo Single-arm rollout: Hammer a nail">
+    <video muted loop playsinline preload="none" poster="assets/rollouts/dexjoco-single-arm-hammer-nail.jpg" data-src="assets/rollouts/dexjoco-single-arm-hammer-nail.mp4" aria-label="Grasp the hammer and drive the nail into the wooden board."></video>
+    <span class="expand" aria-hidden="true"><svg><use href="#expand"/></svg></span>
+  </button>
+  <figcaption><span>Single-arm</span><strong>Hammer a nail</strong></figcaption>
+</figure>
+<figure>
+  <button class="clip" type="button" aria-label="Enlarge DexJoCo Bimanual rollout: Tower of Hanoi">
+    <video muted loop playsinline preload="none" poster="assets/rollouts/dexjoco-bimanual-hanoi.jpg" data-src="assets/rollouts/dexjoco-bimanual-hanoi.mp4" aria-label="Move the red piece onto the blue one, then place the yellow piece on top."></video>
+    <span class="expand" aria-hidden="true"><svg><use href="#expand"/></svg></span>
+  </button>
+  <figcaption><span>Bimanual</span><strong>Tower of Hanoi</strong></figcaption>
+</figure>
+</div>
+</article>
 </div>
 </section>
 <section class="section wrap" id="real">

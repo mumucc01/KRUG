@@ -314,3 +314,30 @@ nav{display:none}
 
 .depth-key:not([hidden]){display:flex;align-items:center;gap:10px;margin:10px auto 0;font-size:12px;font-weight:550;color:var(--body);max-width:270px}
 .depth-key span{height:7px;flex:1;border-radius:9px;background:linear-gradient(to right,#791225,#c82f1d,#f4652e,#faa13c,#fdd457,#cde863,#64de87,#1ec4af,#1c96ca,#2f62b7,#36367c,#2c184c)}
+
+
+/* Keep the recorded 4:3 and square fields of view intact. */
+#simulation{width:min(calc(100% - 2 * var(--pad)),1240px)}
+.sim-grid{margin-top:30px;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,3fr);gap:clamp(30px,3.4vw,50px)}
+.sim-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px;border-bottom:1px solid var(--border);padding-bottom:10px}
+.sim-bar h3{margin:0;font-size:clamp(21px,2vw,25px);color:var(--teal)}
+.sim-bar .toggle{justify-content:flex-end}
+.sim-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.3vw,18px)}
+.sim-pair .clip{aspect-ratio:4/3}
+.sim-group:last-child .clip{aspect-ratio:1}
+.sim-pair figcaption{margin-top:14px;display:grid;gap:5px;line-height:1.32}
+.sim-pair figcaption span{color:var(--teal);font-size:13px;font-weight:590}
+.sim-pair figcaption strong{font-weight:620;font-size:clamp(15px,1.32vw,18px);letter-spacing:-.025em}
+#simulation + #real{border-top:1px solid var(--border)}
+@media(max-width:960px){
+  #simulation{max-width:730px}
+  .sim-grid{grid-template-columns:minmax(0,1fr);gap:34px;margin-top:22px}
+}
+@media(max-width:520px){
+  .sim-bar{padding-bottom:6px;margin-bottom:12px}
+  .sim-bar h3{font-size:19px}
+  .sim-pair figcaption{gap:3px;margin-top:10px}
+  .sim-pair figcaption span{font-size:12px}
+  .sim-pair figcaption strong{font-size:14px}
+  .sim-pair .clip .expand{right:6px;bottom:6px;width:22px;height:22px;font-size:10px}
+}

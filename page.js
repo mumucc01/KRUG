@@ -224,6 +224,16 @@ dialog.addEventListener("close",()=>{
   }
   syncGroups();
 });
+for (const group of all(".sim-group")) {
+  const label = $("h3",group).textContent;
+  const players = all("video",group);
+  attachPlayers($(".sim-pair",group),$(".toggle",group),players,label+" rollouts");
+  for (const video of players) {
+    const caption = $("figcaption",video.closest("figure"));
+    const title = [label, ...all("span,strong",caption).map(node=>node.textContent)].join(" · ");
+    video.parentElement.onclick = () => playVideo(title,video.dataset.src,video.currentTime);
+  }
+}
 const realVideos=all(".pair video");
 attachPlayers($(".pair"),$("#playreal"),realVideos,"real robot rollouts");
 const realChoices=all(".choices button");
