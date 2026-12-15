@@ -30,7 +30,7 @@ header:not(.scrolled) :is(.wordmark,nav){color:var(--hero-ink)}
   radial-gradient(ellipse 35% 53% at 65% 44%,#d1ecea,transparent),
   radial-gradient(ellipse 44% 22% at 74% 82%,#fde7d885,transparent)}
 .inside,.tray{width:var(--frame);margin:auto;position:relative}
-.inside{flex:1;display:grid;grid-template-columns:50% 50%;align-items:stretch;padding:30px 0}
+.inside{flex:1;display:grid;grid-template-columns:56% 44%;align-items:stretch;padding:30px 0}
 .copy{position:relative;min-width:0;align-self:center;padding:24px 0 20px;z-index:1}
 
 .overline{display:flex;gap:12px;align-items:center;line-height:1.3;margin-bottom:clamp(22px,3.4vh,46px);font-weight:620;font-size:clamp(10px,.83vw,13px);letter-spacing:.126em;text-transform:uppercase;color:var(--accent)}
@@ -106,11 +106,18 @@ header:not(.scrolled) :is(.wordmark,nav){color:var(--hero-ink)}
 #study .actions a{height:46px;padding:0 22px;gap:9px;background:var(--glass);color:var(--hero-ink);box-shadow:none;border:1px solid var(--hair);font-size:14px;font-weight:545}
 #study .actions a:first-child{background:var(--hero-ink);color:var(--paper)}
 #study .actions a:hover{color:white;background:var(--accent)}
-#study h1{text-align:left;font-size:clamp(37px,min(4.14vw,7.35vh),70px);font-weight:535;line-height:1.088;letter-spacing:-.063em;color:inherit;white-space:nowrap}
+#study .cover{container-type:inline-size}
+#study h1{text-align:left;font-size:min(2.67vw,45px);font-size:5.24cqi;font-weight:535;line-height:1.15;letter-spacing:-.052em;color:inherit;white-space:nowrap}
+#study h1 span{display:block;width:fit-content}
+#study h1 span:first-child{font-size:1.24em;margin-bottom:.1em}
+@media(min-width:901px){
+  .illustration{min-height:clamp(340px,31vw,510px)}
+}
 @media(max-width:900px){
  #study .actions a{height:38px;padding:0 15px;font-size:13px}
- #study h1 br{display:inline}
- #study h1{text-align:center;line-height:1.05;font-size:clamp(26px,7.85vw,48px);letter-spacing:-.055em}
+ #study h1{text-align:center}
+ #study h1 span{margin-inline:auto}
+ @supports not (font-size:1cqi){#study h1{font-size:min(4.7vw,32px)}}
  .tray{min-height:48px}.art-tools{bottom:6px;gap:8px}
  #modes button{padding-inline:11px}
 }

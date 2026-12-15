@@ -11,9 +11,9 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/brand/hanoi.png?v=4" sizes="96x96" type="image/png">
 
-<link rel="stylesheet" href="style.css?v=rollouts1">
-<script src="page.js?v=rollouts1" defer></script>
-<link rel="stylesheet" href="motion/bubble.css?v=2">
+<link rel="stylesheet" href="style.css?v=episodes3">
+<script src="page.js?v=episodes3" defer></script>
+<link rel="stylesheet" href="motion/bubble.css?v=title3">
 <script src="motion/scene.js" defer></script>
 <script src="motion/bubble.js" defer></script>
 <script src="motion/interact.js" defer></script>
@@ -31,7 +31,7 @@
 </svg>
 <a class="skip" href="#abstract">Skip to abstract</a>
 <header><div class="topbar wrap">
-<a class="wordmark" href="#top"><img width="592" height="186" src="assets/brand/krug-hanoi.webp?v=4" alt="KRUG"></a>
+<a class="wordmark" href="#top"><img width="2456" height="795" src="assets/brand/KRUG-E.png" alt="KRUG"></a>
 <nav aria-label="Research sections"><a href="#demos">Demos</a><a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#results">Results</a><a href="#simulation">Rollouts</a></nav>
 <div class="labs"><img src="assets/brand/liauto_logo.png" alt="Li Auto"><img src="assets/brand/ustc-emblem.jpg" alt="USTC"></div>
 </div></header>
@@ -47,7 +47,7 @@
       <div class="copy">
         <div class="cover">
           <p class="overline"><i></i>World-to-Action Distillation</p>
-          <h1 id="title">Distilling<br> <em>World Understanding</em><br> from Video Generators<br> for Robot Control</h1>
+          <h1 id="title"><span>Distilling <em>World Understanding</em></span> <span>from Video Generators for Robot Control</span></h1>
           <div class="authors">
 <span>Zhijing Cheng</span>
 <span>Xuancheng Zhang</span>
@@ -88,12 +88,12 @@
 <video loop muted playsinline poster="assets/video/bowl.jpg" src="assets/video/bowl.mp4" preload="metadata" aria-label="The Galaxea gripper lifts the left bowl and stacks it on the right bowl, shown at five times speed."></video>
 <span class="expand"><svg><use href="#expand"/></svg></span></button>
 <figcaption><strong>Galaxea R1 Lite</strong><span>Stack the bowls · 5×</span></figcaption></figure>
-<figure><button class="screen" type="button" aria-label="Enlarge the RoboTwin Clean pot lifting demonstration">
-<video loop muted playsinline poster="assets/video/lift-pot.jpg" src="assets/video/lift-pot.mp4" preload="metadata" aria-label="RoboTwin 2.0 Clean dataset replay. Two grippers grasp the handles and lift a lidded pot together."></video>
+<figure><button class="screen" type="button" aria-label="Enlarge the RoboTwin Randomized pot lifting demonstration">
+<video loop muted playsinline data-episode poster="assets/video/lift-pot.jpg?v=full" src="assets/video/lift-pot.mp4?v=full" preload="metadata" aria-label="Two grippers grasp the handles and lift the pot together."></video>
 <span class="expand"><svg><use href="#expand"/></svg></span></button>
-<figcaption><strong>RoboTwin 2.0</strong><span>Lift the pot · Clean</span></figcaption></figure>
+<figcaption><strong>RoboTwin 2.0</strong><span>Lift the pot · Randomized</span></figcaption></figure>
 <figure><button class="screen" type="button" aria-label="Enlarge the DexJoCo Tower of Hanoi video">
-<video loop muted playsinline poster="assets/video/hanoi.jpg" src="assets/video/hanoi.mp4" preload="metadata" aria-label="Two simulated robot hands rearrange pieces on a Tower of Hanoi board."></video>
+<video loop muted playsinline data-episode poster="assets/video/hanoi.jpg?v=full" src="assets/video/hanoi.mp4?v=full2" preload="metadata" aria-label="Two simulated robot hands rearrange pieces on a Tower of Hanoi board."></video>
 <span class="expand"><svg><use href="#expand"/></svg></span></button>
 <figcaption><strong>DexJoCo</strong><span>Tower of Hanoi</span></figcaption></figure>
 </div>
@@ -185,18 +185,18 @@
 </div>
 <div class="sim-pair">
 <figure>
-  <button class="clip" type="button" aria-label="Enlarge RoboTwin 2.0 Clean rollout: Stack three blocks">
-    <video muted loop playsinline preload="none" poster="assets/rollouts/robotwin-clean-stack-blocks.jpg" data-src="assets/rollouts/robotwin-clean-stack-blocks.mp4" aria-label="Stack the green block on the red block and the blue block on top."></video>
+  <button class="clip" type="button" aria-label="Enlarge RoboTwin 2.0 Randomized rollout: Hand over the block">
+    <video muted loop playsinline preload="none" poster="assets/rollouts/robotwin-randomized-handover.jpg" data-src="assets/rollouts/robotwin-randomized-handover.mp4" aria-label="Pass the red block between the grippers and set it on the blue target."></video>
     <span class="expand" aria-hidden="true"><svg><use href="#expand"/></svg></span>
   </button>
-  <figcaption><span>Clean</span><strong>Stack three blocks</strong></figcaption>
+  <figcaption><span>Randomized</span><strong>Hand over the block</strong></figcaption>
 </figure>
 <figure>
-  <button class="clip" type="button" aria-label="Enlarge RoboTwin 2.0 Randomized rollout: Pack and lift the basket">
-    <video muted loop playsinline preload="none" poster="assets/rollouts/robotwin-randomized-can-basket.jpg" data-src="assets/rollouts/robotwin-randomized-can-basket.mp4" aria-label="Put the can in the basket, then lift the basket by its handle."></video>
+  <button class="clip" type="button" aria-label="Enlarge RoboTwin 2.0 Clean rollout: Stack three bowls">
+    <video muted loop playsinline preload="none" poster="assets/rollouts/robotwin-clean-stack-bowls.jpg" data-src="assets/rollouts/robotwin-clean-stack-bowls.mp4" aria-label="Stack the three blue bowls. The camera view updates every 16 action steps."></video>
     <span class="expand" aria-hidden="true"><svg><use href="#expand"/></svg></span>
   </button>
-  <figcaption><span>Randomized</span><strong>Pack and lift the basket</strong></figcaption>
+  <figcaption><span>Clean · 16-step intervals</span><strong>Stack three bowls</strong></figcaption>
 </figure>
 </div>
 </article>
@@ -207,15 +207,15 @@
 </div>
 <div class="sim-pair">
 <figure>
-  <button class="clip" type="button" aria-label="Enlarge DexJoCo Single-arm rollout: Hammer a nail">
-    <video muted loop playsinline preload="none" poster="assets/rollouts/dexjoco-single-arm-hammer-nail.jpg" data-src="assets/rollouts/dexjoco-single-arm-hammer-nail.mp4" aria-label="Grasp the hammer and drive the nail into the wooden board."></video>
+  <button class="clip" type="button" aria-label="Enlarge DexJoCo Single-arm rollout: Fold and store glasses">
+    <video muted loop playsinline preload="none" poster="assets/rollouts/dexjoco-single-arm-fold-glasses.jpg" data-src="assets/rollouts/dexjoco-single-arm-fold-glasses.mp4" aria-label="Fold the glasses and place them in the box."></video>
     <span class="expand" aria-hidden="true"><svg><use href="#expand"/></svg></span>
   </button>
-  <figcaption><span>Single-arm</span><strong>Hammer a nail</strong></figcaption>
+  <figcaption><span>Single-arm</span><strong>Fold and store glasses</strong></figcaption>
 </figure>
 <figure>
   <button class="clip" type="button" aria-label="Enlarge DexJoCo Bimanual rollout: Tower of Hanoi">
-    <video muted loop playsinline preload="none" poster="assets/rollouts/dexjoco-bimanual-hanoi.jpg" data-src="assets/rollouts/dexjoco-bimanual-hanoi.mp4" aria-label="Move the red piece onto the blue one, then place the yellow piece on top."></video>
+    <video muted loop playsinline preload="none" poster="assets/rollouts/dexjoco-bimanual-hanoi.jpg" data-src="assets/rollouts/dexjoco-bimanual-hanoi.mp4?v=full2" aria-label="Move the red piece onto the blue one, then place the yellow piece on top."></video>
     <span class="expand" aria-hidden="true"><svg><use href="#expand"/></svg></span>
   </button>
   <figcaption><span>Bimanual</span><strong>Tower of Hanoi</strong></figcaption>

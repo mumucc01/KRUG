@@ -48,10 +48,15 @@ function showViewer(title,node) {
   updateClips();
   $("#close").focus({preventScroll:true});
 }
-function playVideo(title,src,time=0) {
+function playVideo(title,src,time=0,episode=false) {
   const player = document.createElement("video");
   player.controls = true;
   player.playsInline = true;
+  if (episode) {
+    player.loop = true;
+    player.muted = true;
+    player.setAttribute("controlslist","noplaybackrate");
+  }
   player.src = src;
   player.addEventListener("loadedmetadata", () => {
     if (time && time < player.duration) player.currentTime = time;
@@ -62,6 +67,11 @@ function playVideo(title,src,time=0) {
 for (const clip of clips) {
   clip.parentElement.addEventListener("click", () => {
     const caption = $("figcaption",clip.closest("figure"));
+    if (clip.hasAttribute("data-episode")) {
+      const task = $("span",caption).textContent.split(" · ")[0];
+      playVideo($("strong",caption).textContent+" · "+task,clip.src,0,true);
+      return;
+    }
     playVideo(all("strong,span",caption).map(n=>n.textContent).join(" · "),clip.src,clip.currentTime);
   });
 }
@@ -231,7 +241,7 @@ for (const group of all(".sim-group")) {
   for (const video of players) {
     const caption = $("figcaption",video.closest("figure"));
     const title = [label, ...all("span,strong",caption).map(node=>node.textContent)].join(" · ");
-    video.parentElement.onclick = () => playVideo(title,video.dataset.src,video.currentTime);
+    video.parentElement.onclick = () => playVideo(title,video.dataset.src,0,true);
   }
 }
 const realVideos=all(".pair video");
