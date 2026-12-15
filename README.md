@@ -3,22 +3,11 @@
 <p align="center"><strong>Distilling World Understanding from Video Generators for Robot Control</strong></p>
 
 <p align="center">
-  Zhijing Cheng<sup>1,2,*</sup> · Xuancheng Zhang<sup>2,*</sup> · Jizhe Wang<sup>3</sup> · Qianying Tang<sup>4</sup> · Xuetao Liu<sup>5</sup> · Yu Liu<sup>2</sup> · Xun Yang<sup>1,†</sup>
+  Zhijing Cheng · Xuancheng Zhang · Jizhe Wang · Qianying Tang · Xuetao Liu · Yu Liu · Xun Yang
 </p>
 
 <p align="center">
-  <sup>1</sup>University of Science and Technology of China &nbsp; <sup>2</sup>Li Auto Inc. &nbsp; <sup>3</sup>Harbin Institute of Technology<br>
-  <sup>4</sup>Beijing Jiaotong University &nbsp; <sup>5</sup>Beijing University of Technology<br>
-  <sup>*</sup>Equal contribution &nbsp; <sup>†</sup>Corresponding author
-</p>
-
-<p align="center">
-  <a href="https://mumucc01.github.io/KRUG/"><strong>Project Page</strong></a> &nbsp;·&nbsp;
-  <a href="#setup">Setup</a> &nbsp;·&nbsp;
-  <a href="#data-preparation">Data</a> &nbsp;·&nbsp;
-  <a href="#training">Training</a> &nbsp;·&nbsp;
-  <a href="#robotwin-evaluation">Evaluation</a> &nbsp;·&nbsp;
-  <a href="docs/environment.md">Environment guide</a>
+  <a href="https://mumucc01.github.io/KRUG/"><strong>Project Page</strong></a>
 </p>
 
 **KRUG** teaches a video generator to predict depth, surface normals, segmentation and optical flow. During training, the same action queries retrieve features from a multimodal teacher and an RGB student. **World-to-Action Distillation (W2AD)** aligns those features so the deployed policy can use RGB as its only visual input.
