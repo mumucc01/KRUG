@@ -11,12 +11,13 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/brand/hanoi.png?v=4" sizes="96x96" type="image/png">
 
-<link rel="stylesheet" href="style.css?v=episodes3">
+<link rel="stylesheet" href="style.css?v=arm648">
 <script src="page.js?v=episodes3" defer></script>
-<link rel="stylesheet" href="motion/bubble.css?v=title3">
+<link rel="stylesheet" href="motion/bubble.css?v=arm648">
 <script src="motion/scene.js" defer></script>
-<script src="motion/bubble.js" defer></script>
-<script src="motion/interact.js" defer></script>
+<script src="motion/pick-place.js?v=arm648" defer></script>
+<script src="motion/bubble.js?v=arm648" defer></script>
+<script src="motion/interact.js?v=arm648" defer></script>
 </head>
 <body id="top">
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -63,7 +64,7 @@
         </div>
       </div>
       <div class="illustration">
-        <div class="workbench" role="group" aria-label="3D illustration">
+        <div class="workbench" role="group" aria-label="3D illustration of a robot moving a block between the table and a basket">
           <div id="orbit" role="group" tabindex="0" aria-label="Move the bubble over the robot with the pointer or arrow keys. Drag to rotate the model. Press Home to reset."></div>
           <div class="art-tools">
             <button id="run-scene" aria-label="Pause motion" title="Pause motion"><svg><use href="#pause"/></svg></button>
@@ -123,7 +124,7 @@
 <section id="results" class="section wash" aria-labelledby="results-title">
 <div class="wrap">
 <h2 id="results-title">Results</h2>
-<p class="intro">Compare average task success rates across benchmarks or <a href="#predictions">view multimodal predictions</a>.</p>
+<p class="intro">Compare average task success rates across benchmarks or view multimodal predictions.</p>
 <div class="switcher" role="group" aria-label="Choose a benchmark">
 <button aria-pressed="true" data-panel="robotwin">RoboTwin 2.0</button>
 <button aria-pressed="false" data-panel="dexjoco">DexJoCo</button>
@@ -192,11 +193,11 @@
   <figcaption><span>Randomized</span><strong>Hand over the block</strong></figcaption>
 </figure>
 <figure>
-  <button class="clip" type="button" aria-label="Enlarge RoboTwin 2.0 Clean rollout: Stack three bowls">
-    <video muted loop playsinline preload="none" poster="assets/rollouts/robotwin-clean-stack-bowls.jpg" data-src="assets/rollouts/robotwin-clean-stack-bowls.mp4" aria-label="Stack the three blue bowls. The camera view updates every 16 action steps."></video>
+  <button class="clip" type="button" aria-label="Enlarge RoboTwin 2.0 Randomized rollout: Hang the mug">
+    <video muted loop playsinline preload="none" poster="assets/rollouts/robotwin-randomized-hang-mug.jpg" data-src="assets/rollouts/robotwin-randomized-hang-mug.mp4" aria-label="The left gripper repositions the mug and the right gripper hangs it on the rack."></video>
     <span class="expand" aria-hidden="true"><svg><use href="#expand"/></svg></span>
   </button>
-  <figcaption><span>Clean · 16-step intervals</span><strong>Stack three bowls</strong></figcaption>
+  <figcaption><span>Randomized</span><strong>Hang the mug</strong></figcaption>
 </figure>
 </div>
 </article>

@@ -6,9 +6,10 @@
   const modes=[...document.querySelectorAll('#modes button')];
   const header=q('header'), dialog=q('#viewer'), reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
-  const initial=-.852, orbitRate=2*Math.PI/72, intervalMs=1500;
-  const drift=t=>[.19*Math.sin(t*.71-.57),-.04-.13*Math.cos(t*.95+.52)];
-  const s={clock:0,steer:drift(0),channel:[0,1,0,0],pose:.885,angle:initial,pitch:.321};
+  const initial=-.852, intervalMs=1500;
+  const orbit=t=>.162*Math.sin(t*.294)+.087*(1-Math.cos(t*.294));
+  const drift=t=>[.148*Math.sin(t*.706-1.35)-.02,.018+.11*Math.cos(t*.974-.84)];
+  const s={clock:0,steer:drift(0),channel:[0,1,0,0],angle:initial,pitch:.376};
   let mode=0, running=!reduced.matches, cycling=true, elapsedMs=0, last=0, frame=0;
   let pointer=null, drag=null, target=initial, visible=true, engine=null, releaseTimer;
   const touchScreen=matchMedia('(pointer: coarse)');
@@ -62,9 +63,9 @@
     const dt=Math.min(ms/1000,.08);
     if(running){
       s.clock+=dt;
-      // Orbit around world Z at a constant elevation. Dragging takes over yaw.
+      // Keep the transfer in view. Dragging still allows a full turn.
       if(!drag || drag.touch){
-        const turn=orbitRate*dt;
+        const turn=orbit(s.clock)-orbit(s.clock-dt);
         target+=turn;
         s.angle+=turn;
       }

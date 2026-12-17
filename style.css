@@ -20,8 +20,8 @@ header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);border-
 .wordmark{gap:8px;letter-spacing:-1px;font-weight:820;font-size:24px;color:#132e35}
 .wordmark img{width:32px;height:32px}
 .labs{gap:14px}
-.labs img:first-child{width:88px}
-.labs img:last-child{width:35px}
+.labs img:first-child{width:105.6px}
+.labs img:last-child{width:42px}
 nav{gap:clamp(20px,3vw,38px);font-size:14px;color:#4b5a6c;font-weight:520}
 nav a{position:relative;padding:10px 0}
 nav a:hover,nav a[aria-current],footer a:hover{color:var(--teal)}
@@ -105,8 +105,8 @@ body:has(dialog[open]){overflow:hidden}
 nav{display:none}
 :root{--pad:22px;scroll-padding-top:59px}
 .topbar{height:58px}
-.labs img:first-child{width:73px}
-.labs img:last-child{width:30px}
+.labs img:first-child{width:87.6px}
+.labs img:last-child{width:36px}
 .wordmark{font-size:22px}
 .wordmark img{width:28px}
 .hero{padding-top:38px}
@@ -291,7 +291,6 @@ nav{display:none}
 .explain.provenance{margin-top:10px}
 }
 
-#results .intro a{color:var(--teal);font-weight:550;text-decoration:underline;text-underline-offset:.18em}
 #predictions{width:min(calc(100% - 2 * var(--pad)),1280px);margin-top:clamp(36px,4vw,54px);scroll-margin-top:18px}
 #predictions .intro{max-width:805px;text-wrap:pretty}
 .streams .modality:first-of-type strong{color:#04786e}

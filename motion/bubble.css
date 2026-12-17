@@ -15,8 +15,13 @@ header:not(.scrolled) :is(.wordmark,nav){color:var(--hero-ink)}
 .topbar nav:hover a:not(:hover){opacity:.6}
 .topbar .wordmark{min-height:44px}
 .topbar .wordmark img{
-  width:clamp(126px,11.2vw,154px);height:auto;
-  filter:drop-shadow(0 1px 1px rgba(29,34,53,.12));
+  width:clamp(150px,13.5vw,184px);height:auto;
+  filter:drop-shadow(0 1px 1px rgb(58 38 18 / 17%)) drop-shadow(0 3px 4px rgb(68 45 20 / 10%));
+}
+@media(min-width:911px){
+  .topbar.wrap{display:grid;grid-template-columns:1fr auto 1fr}
+  .topbar .wordmark{justify-self:start}
+  .topbar .labs{justify-self:end}
 }
 .topbar .labs{gap:18px}
 .topbar:after{content:"";height:1px;background:var(--hair);position:absolute;bottom:0;left:0;right:0}
@@ -69,6 +74,7 @@ header:not(.scrolled) :is(.wordmark,nav){color:var(--hero-ink)}
 #demos{margin-top:clamp(42px,7vw,108px)}
 @media(min-width:901px) and (max-height:735px){
   :root{--navh:64px}
+  .topbar .wordmark img{max-width:158px}
   .inside{padding:16px 0}.copy{padding:16px 0}.art-tools{bottom:0}
 }
 @media(max-width:1080px){
@@ -81,7 +87,7 @@ header:not(.scrolled) :is(.wordmark,nav){color:var(--hero-ink)}
   :root{--navh:60px;--frame:min(90vw,620px)}
   .stage{min-height:max(690px,calc(100svh - var(--navh)))}
   .topbar nav{display:none}
-  .topbar .wordmark img{width:clamp(104px,30vw,120px)}.topbar .labs{gap:13px}
+  .topbar .wordmark img{width:clamp(120px,36vw,140px)}.topbar .labs{gap:13px}
   .inside{display:flex;flex-direction:column;justify-content:center;padding:clamp(26px,4svh,50px) 0 8px}
   .copy{width:100%;padding:0;text-align:center}
   .overline{font-size:10px;gap:8px;justify-content:center;margin:0 0 16px}.overline i{display:none}

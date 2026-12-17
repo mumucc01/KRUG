@@ -6,7 +6,7 @@
   uniform vec2 size, origin;  // physical pixels, bottom left origin
   uniform float pixels, density, time, distanceToTarget;
   uniform mat3 basis;
-  uniform vec3 target;
+  uniform vec3 target, payload;
   uniform vec4 cue;
   uniform vec2 steer;
   const float bubbleScale=.64, tilt=.546;
@@ -68,6 +68,7 @@
       if(part==3.){
         result=(env*.91+.03)*vec3(.71,.91,.91)+.13*shine+.08*strip+.22*tip;
         result*=.86+.16*smoothstep(0.,.23,p.z);
+        result*=1.-.35*gauss(length(p.xy-payload.xy)/.112)*gauss((payload.z-.065-p.z)/.09);
       }
       result+=vec3(.22,.28,.30)*f+glow*.12;
       result*=1.-.27*exp(-p.z*36.);
@@ -107,12 +108,17 @@
     vec2 p=eye.xy-dir.xy*eye.z/dir.z;
     if(length(p)>2.1)discard;
     vec2 a=p-vec2(-.30,.08),b=p-vec2(.24,-.20);
-    b=mat2(.951,-.309,.309,.951)*b;
+    b=mat2(.951,-.309,.309,.951)*b+vec2(.01236,.03804);
     float base=length(a);
     float basket=box(b,vec2(.257,.193));
     float shadow=.35*exp(-max(0.,base-.102)*51.)+.22*gauss(base/.23)
       +.26*exp(-max(0.,basket)*37.)+.16*gauss(basket/.115)
       +.12*exp(-5.*dot(p,p));
+    float lift=max(0.,payload.z-.065);
+    vec2 delta=p-payload.xy-lift*vec2(.25,.16);
+    float contact=box(mat2(.974,.228,-.228,.974)*delta,vec2(.064));
+    shadow+=(.26*exp(-max(0.,contact)/(.012+.32*lift))+.15*gauss(length(delta)/(.108+.2*lift)))
+            *exp(-lift*6.)*smoothstep(-.04,.025,basket);
     vec2 spacing=p/.0625;
     float falloff=1.-smoothstep(.37,1.32,length(p));
     float dotSize=length((fract(spacing+.5)-.5)/max(fwidth(spacing),vec2(.0001)));
@@ -234,13 +240,15 @@
       gl.bindVertexArray(null);
       return {id,count:ix?ix.length:pos.length/3};
     }
-    const objects=scene.meshes.filter(m=>m.part!=="table").map(m=>({
-      ...m,solid:upload(m.positions,m.normals,m.indices),transform:new Float32Array(16),
+    const motion=window.KrugMotion(scene);
+    const objects=motion.meshes.map(m=>({
+      ...m,solid:upload(m.positions,m.normals,m.indices),
       category:['arm','gripper','cube','basket'].indexOf(m.part)
     }));
     gl.clearColor(0,0,0,0);
     function draw(state){
-      const {w,h,dpr,cx,cy,scale,clock,angle,pitch,pose,channel,steer}=state;
+      const {w,h,dpr,cx,cy,scale,clock,angle,pitch,channel,steer}=state;
+      const pose=motion.sample(clock);
 
       if(canvas.width!==w || canvas.height!==h){
         canvas.width=w;canvas.height=h;
@@ -261,6 +269,7 @@
         if(u.density)gl.uniform1f(u.density,dpr);
         if(u.basis)gl.uniformMatrix3fv(u.basis,false,basis);
         if(u.target)gl.uniform3fv(u.target,target);
+        if(u.payload)gl.uniform3f(u.payload,pose.cube[12],pose.cube[13],pose.cube[14]);
         if(u.distanceToTarget)gl.uniform1f(u.distanceToTarget,distance);
         if(u.eye)gl.uniform3fv(u.eye,eye);
         if(u.cue)gl.uniform4fv(u.cue,channel);
@@ -276,14 +285,10 @@
       gl.disable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);gl.bindVertexArray(null);
       blend();use(floor);quad();
       gl.disable(gl.BLEND);gl.enable(gl.DEPTH_TEST);gl.enable(gl.CULL_FACE);
-      const t=pose*(scene.frames-1),f=Math.floor(t),k=t-f;
       const u=use(mesh);
       for(const model of objects){
-        const {solid,transform,matrices,color,category}=model;
-        const a=matrices[f]||matrices[0], b=matrices[f+1]||a;
-        for(let i=0;i<16;i++)transform[i]=a[i]+(b[i]-a[i])*k;
-
-        gl.uniformMatrix4fv(u.model,false,transform);
+        const {solid,joint,matrices,color,category}=model;
+        gl.uniformMatrix4fv(u.model,false,pose[joint] || matrices[0]);
         gl.uniform1f(u.part,category);
         gl.uniform3fv(u.base,color);
         gl.bindVertexArray(solid.id);
