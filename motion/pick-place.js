@@ -118,5 +118,5 @@ window.KrugMotion = function (scene) {
     pose.cube=yaw([x,y,z],angle);
     return pose;
   }
-  return {meshes,sample};
+  return {meshes,sample,solve,yaw};
 };

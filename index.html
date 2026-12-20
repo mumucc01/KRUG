@@ -12,12 +12,18 @@
 <link rel="icon" href="assets/brand/hanoi.png?v=4" sizes="96x96" type="image/png">
 
 <link rel="stylesheet" href="style.css?v=arm648">
-<script src="page.js?v=episodes3" defer></script>
+<script src="page.js?v=hd6-s2-40" defer></script>
 <link rel="stylesheet" href="motion/bubble.css?v=arm648">
+<link rel="stylesheet" href="motion/lens.css?v=cans5">
+<link rel="stylesheet" href="motion/intro.css?v=hd6">
 <script src="motion/scene.js" defer></script>
-<script src="motion/pick-place.js?v=arm648" defer></script>
-<script src="motion/bubble.js?v=arm648" defer></script>
-<script src="motion/interact.js?v=arm648" defer></script>
+<script src="motion/pick-place.js?v=opening" defer></script>
+<script src="motion/props.js" defer></script>
+<script src="motion/print.js" defer></script>
+<script src="motion/tableau.js?v=hd" defer></script>
+<script src="motion/target.js" defer></script>
+<script src="motion/intro.js?v=hd6" defer></script>
+<script src="motion/lens.js?v=hd4" defer></script>
 </head>
 <body id="top">
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -40,10 +46,6 @@
 <section id="study" aria-labelledby="title">
   <div class="stage">
     <div class="backdrop" aria-hidden="true"></div>
-    <div class="world" aria-hidden="true">
-      <canvas id="space"></canvas>
-      <div class="poster"></div>
-    </div>
     <div class="inside">
       <div class="copy">
         <div class="cover">
@@ -64,22 +66,49 @@
         </div>
       </div>
       <div class="illustration">
-        <div class="workbench" role="group" aria-label="3D illustration of a robot moving a block between the table and a basket">
-          <div id="orbit" role="group" tabindex="0" aria-label="Move the bubble over the robot with the pointer or arrow keys. Drag to rotate the model. Press Home to reset."></div>
-          <div class="art-tools">
-            <button id="run-scene" aria-label="Pause motion" title="Pause motion"><svg><use href="#pause"/></svg></button>
-            <div id="modes" role="group" aria-label="Views change every 1.5 seconds. Select one to hold it, then select it again to resume.">
-              <button aria-pressed="true">Depth</button>
-              <button aria-pressed="false" aria-label="Surface normals">Normals</button>
-              <button aria-pressed="false">Segmentation</button>
+        <figure id="lens" class="kl-lens" data-opening aria-label="RoboTwin 2.0 Randomized. Two Franka arms put a red can and a white can into a blue box.">
+          <div class="kl-frame">
+            <video class="kl-source" playsinline muted loop preload="none" aria-hidden="true" data-src="motion/cans.mp4"></video>
+            <div class="kl-field" role="group" tabindex="0" aria-label="Move the lens with the pointer or arrow keys to inspect the RGB scene. Press Escape to resume automatic motion.">
+              <canvas width="320" height="240" class="kl-rgb" aria-hidden="true"></canvas>
+              <canvas width="320" height="240" class="kl-layer" aria-hidden="true"></canvas>
+              <div class="kl-glass" aria-hidden="true"></div>
+              <span class="kl-label" aria-hidden="true">Depth</span>
             </div>
+            <canvas class="kl-opening" width="720" height="540" aria-hidden="true"></canvas>
+            <button class="kl-replay" type="button" aria-label="Skip intro">
+              <span>Skip intro</span>
+              <svg class="kl-skip-glyph" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 5 5 5-5 5m7-10 5 5-5 5"/></svg>
+              <svg class="kl-again-glyph" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 8a6.65 6.65 0 1 1 .65 5.45M4 3.5V8h4.5"/></svg>
+            </button>
+            <button class="kl-play" type="button" aria-label="Play animation">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path class="kl-paused" d="M8 5.3 19 12 8 18.7Z"/><path class="kl-playing" d="M7 5.5h3.4v13H7z M13.6 5.5H17v13h-3.4z"/></svg>
+            </button>
           </div>
-        </div>
+          <div class="kl-views" role="group" aria-label="Modalities change every 2 seconds. Select a modality to lock it. Select it again to resume cycling.">
+            <button type="button" aria-pressed="true" aria-label="Depth">
+              <span class="kl-thumb"><canvas width="320" height="240" aria-hidden="true"></canvas></span>
+              <span>Depth</span>
+            </button>
+            <button type="button" aria-pressed="false" aria-label="Surface normals">
+              <span class="kl-thumb"><canvas width="320" height="240" aria-hidden="true"></canvas></span>
+              <span><span class="kl-long">Surface normals</span><span class="kl-short">Normals</span></span>
+            </button>
+            <button type="button" aria-pressed="false" aria-label="Segmentation">
+              <span class="kl-thumb"><canvas width="320" height="240" aria-hidden="true"></canvas></span>
+              <span>Segmentation</span>
+            </button>
+            <button type="button" aria-pressed="false" aria-label="Optical flow">
+              <span class="kl-thumb"><canvas width="320" height="240" aria-hidden="true"></canvas></span>
+              <span>Optical flow</span>
+            </button>
+          </div>
+        </figure>
       </div>
     </div>
     <div class="tray">
       <a class="explore" href="#demos"><svg viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></svg><span>Robot demos</span></a>
-      <span class="aside"><svg viewBox="0 0 24 24"><path d="M8 8 4 12l4 4m8-8 4 4-4 4M4 12h16"/></svg><span>Move the bubble · Drag to rotate</span></span>
+      <span class="aside"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.9"/><path d="m15 15 6 6M7.5 10h5M10 7.5v5"/></svg><span>Move the lens · Click a modality to lock it</span></span>
     </div>
   </div>
 </section>
@@ -142,36 +171,38 @@
 </div>
 <div class="wrap" id="predictions">
 <h3 class="result-title">Multimodal predictions</h3>
-<p class="intro">Given one RGB frame and a task instruction, our fine-tuned Wan model predicts depth, surface normals, segmentation, and optical flow. Select a modality to compare the first eight predictions with the corresponding ground-truth RGB frames.</p>
+<p class="intro">Given an RGB observation, the robot state, and a task instruction, KRUG predicts all five modalities over a 48-frame horizon. We sample eight frames per modality for visualization.</p>
 <div class="prediction-group" role="group" aria-labelledby="prediction-source">
 <div class="casebar">
 <h4 id="prediction-source" class="source">RoboTwin 2.0</h4>
 <span class="spec">Head camera · 320 × 224</span>
 </div>
-<article class="explorer" aria-labelledby="title-bowls-wan" data-fps="2.7777777777777777" data-layout="5" data-epoch="17">
-<h5 id="title-bowls-wan">Stacking two bowls</h5>
-<div class="prompt"><b>Instruction</b><q>Grab the blue bowl, lift it up, position the curved bowl light blue shade, and stack them.</q></div>
-<div class="streams">
-<video class="sequence" muted playsinline loop preload="none" aria-hidden="true" data-src="assets/predictions/bowls-wan.mp4?v=depth2" poster="assets/predictions/bowls-wan.jpg?v=depth2"></video>
-<button class="modality" aria-label="Enlarge Stacking two bowls GT RGB"><span class="panel"><canvas aria-hidden="true" width="320" height="224"></canvas><span class="expand"><svg><use href="#expand"/></svg></span></span><strong>GT RGB</strong></button><button class="modality" aria-label="Enlarge Stacking two bowls Depth"><span class="panel"><canvas aria-hidden="true" width="320" height="224"></canvas><span class="expand"><svg><use href="#expand"/></svg></span></span><strong>Depth</strong></button><button class="modality" aria-label="Enlarge Stacking two bowls Surface normals"><span class="panel"><canvas aria-hidden="true" width="320" height="224"></canvas><span class="expand"><svg><use href="#expand"/></svg></span></span><strong>Surface normals</strong></button><button class="modality" aria-label="Enlarge Stacking two bowls Segmentation"><span class="panel"><canvas aria-hidden="true" width="320" height="224"></canvas><span class="expand"><svg><use href="#expand"/></svg></span></span><strong>Segmentation</strong></button><button class="modality" aria-label="Enlarge Stacking two bowls Optical flow"><span class="panel"><canvas aria-hidden="true" width="320" height="224"></canvas><span class="expand"><svg><use href="#expand"/></svg></span></span><strong>Optical flow</strong></button>
-</div>
-<div class="scrub"><button type="button" id="motion-bowls-wan" class="toggle" aria-label="Play Stacking two bowls predictions"><svg><use href="#play"/></svg><span>Play</span></button><input class="frame" id="frame-bowls-wan" type="range" value="1" step="1" min="1" max="8" aria-label="Stacking two bowls prediction frame"><output class="time" for="frame-bowls-wan">Frame 1 / 8</output></div>
-</article><article class="explorer" aria-labelledby="title-bin-wan" data-fps="2.7777777777777777" data-layout="5" data-epoch="17">
-<h5 id="title-bin-wan">Emptying a tabletop bin</h5>
-<div class="prompt"><b>Instruction</b><q>Use arm to pick the small tabletop trashbin, pour in bin</q></div>
-<div class="streams">
-<video class="sequence" muted playsinline loop preload="none" aria-hidden="true" data-src="assets/predictions/bin-wan.mp4?v=depth2" poster="assets/predictions/bin-wan.jpg?v=depth2"></video>
-<button class="modality" aria-label="Enlarge Emptying a tabletop bin GT RGB"><span class="panel"><canvas aria-hidden="true" width="320" height="224"></canvas><span class="expand"><svg><use href="#expand"/></svg></span></span><strong>GT RGB</strong></button><button class="modality" aria-label="Enlarge Emptying a tabletop bin Depth"><span class="panel"><canvas aria-hidden="true" width="320" height="224"></canvas><span class="expand"><svg><use href="#expand"/></svg></span></span><strong>Depth</strong></button><button class="modality" aria-label="Enlarge Emptying a tabletop bin Surface normals"><span class="panel"><canvas aria-hidden="true" width="320" height="224"></canvas><span class="expand"><svg><use href="#expand"/></svg></span></span><strong>Surface normals</strong></button><button class="modality" aria-label="Enlarge Emptying a tabletop bin Segmentation"><span class="panel"><canvas aria-hidden="true" width="320" height="224"></canvas><span class="expand"><svg><use href="#expand"/></svg></span></span><strong>Segmentation</strong></button><button class="modality" aria-label="Enlarge Emptying a tabletop bin Optical flow"><span class="panel"><canvas aria-hidden="true" width="320" height="224"></canvas><span class="expand"><svg><use href="#expand"/></svg></span></span><strong>Optical flow</strong></button>
-</div>
-<div class="scrub"><button type="button" id="motion-bin-wan" class="toggle" aria-label="Play Emptying a tabletop bin predictions"><svg><use href="#play"/></svg><span>Play</span></button><input class="frame" id="frame-bin-wan" type="range" value="1" step="1" min="1" max="8" aria-label="Emptying a tabletop bin prediction frame"><output class="time" for="frame-bin-wan">Frame 1 / 8</output></div>
-</article><article class="explorer" aria-labelledby="title-scale-wan" data-fps="2.7777777777777777" data-layout="5" data-epoch="17">
-<h5 id="title-scale-wan">Moving a mouse onto a scale</h5>
+<article class="explorer" aria-labelledby="title-scale-stage2" data-fps="2.7777777777777777" data-layout="5" data-stage="2">
+<h5 id="title-scale-stage2">Moving a mouse onto a scale</h5>
 <div class="prompt"><b>Instruction</b><q>Move the mouse with sleek design to the electronicscale with black display screen and leave it there.</q></div>
 <div class="streams">
-<video class="sequence" muted playsinline loop preload="none" aria-hidden="true" data-src="assets/predictions/scale-wan.mp4?v=depth2" poster="assets/predictions/scale-wan.jpg?v=depth2"></video>
-<button class="modality" aria-label="Enlarge Moving a mouse onto a scale GT RGB"><span class="panel"><canvas aria-hidden="true" width="320" height="224"></canvas><span class="expand"><svg><use href="#expand"/></svg></span></span><strong>GT RGB</strong></button><button class="modality" aria-label="Enlarge Moving a mouse onto a scale Depth"><span class="panel"><canvas aria-hidden="true" width="320" height="224"></canvas><span class="expand"><svg><use href="#expand"/></svg></span></span><strong>Depth</strong></button><button class="modality" aria-label="Enlarge Moving a mouse onto a scale Surface normals"><span class="panel"><canvas aria-hidden="true" width="320" height="224"></canvas><span class="expand"><svg><use href="#expand"/></svg></span></span><strong>Surface normals</strong></button><button class="modality" aria-label="Enlarge Moving a mouse onto a scale Segmentation"><span class="panel"><canvas aria-hidden="true" width="320" height="224"></canvas><span class="expand"><svg><use href="#expand"/></svg></span></span><strong>Segmentation</strong></button><button class="modality" aria-label="Enlarge Moving a mouse onto a scale Optical flow"><span class="panel"><canvas aria-hidden="true" width="320" height="224"></canvas><span class="expand"><svg><use href="#expand"/></svg></span></span><strong>Optical flow</strong></button>
+<video class="sequence" muted playsinline loop preload="none" aria-hidden="true" data-src="assets/predictions/scale-stage2.mp4?v=s2head1" poster="assets/predictions/scale-stage2.jpg?v=s2head1"></video>
+<button class="modality" aria-label="Enlarge Moving a mouse onto a scale Predicted RGB"><span class="panel"><canvas aria-hidden="true" width="320" height="224"></canvas><span class="expand"><svg><use href="#expand"/></svg></span></span><strong>Predicted RGB</strong></button><button class="modality" aria-label="Enlarge Moving a mouse onto a scale Depth"><span class="panel"><canvas aria-hidden="true" width="320" height="224"></canvas><span class="expand"><svg><use href="#expand"/></svg></span></span><strong>Depth</strong></button><button class="modality" aria-label="Enlarge Moving a mouse onto a scale Surface normals"><span class="panel"><canvas aria-hidden="true" width="320" height="224"></canvas><span class="expand"><svg><use href="#expand"/></svg></span></span><strong>Surface normals</strong></button><button class="modality" aria-label="Enlarge Moving a mouse onto a scale Segmentation"><span class="panel"><canvas aria-hidden="true" width="320" height="224"></canvas><span class="expand"><svg><use href="#expand"/></svg></span></span><strong>Segmentation</strong></button><button class="modality" aria-label="Enlarge Moving a mouse onto a scale Optical flow"><span class="panel"><canvas aria-hidden="true" width="320" height="224"></canvas><span class="expand"><svg><use href="#expand"/></svg></span></span><strong>Optical flow</strong></button>
 </div>
-<div class="scrub"><button type="button" id="motion-scale-wan" class="toggle" aria-label="Play Moving a mouse onto a scale predictions"><svg><use href="#play"/></svg><span>Play</span></button><input class="frame" id="frame-scale-wan" type="range" value="1" step="1" min="1" max="8" aria-label="Moving a mouse onto a scale prediction frame"><output class="time" for="frame-scale-wan">Frame 1 / 8</output></div>
+<div class="scrub"><button type="button" id="motion-scale-stage2" class="toggle" aria-label="Play Moving a mouse onto a scale predictions"><svg><use href="#play"/></svg><span>Play</span></button><input class="frame" id="frame-scale-stage2" type="range" value="1" step="1" min="1" max="8" aria-label="Moving a mouse onto a scale prediction frame"><output class="time" for="frame-scale-stage2">Frame 1 / 8</output></div>
+</article>
+<article class="explorer" aria-labelledby="title-shoes-stage2" data-fps="2.7777777777777777" data-layout="5" data-stage="2">
+<h5 id="title-shoes-stage2">Packing a pair of shoes</h5>
+<div class="prompt"><b>Instruction</b><q>Put two the medium white shoe in the smooth orange box for shoes with tips facing left.</q></div>
+<div class="streams">
+<video class="sequence" muted playsinline loop preload="none" aria-hidden="true" data-src="assets/predictions/shoes-stage2.mp4?v=s2head1" poster="assets/predictions/shoes-stage2.jpg?v=s2head1"></video>
+<button class="modality" aria-label="Enlarge Packing a pair of shoes Predicted RGB"><span class="panel"><canvas aria-hidden="true" width="320" height="224"></canvas><span class="expand"><svg><use href="#expand"/></svg></span></span><strong>Predicted RGB</strong></button><button class="modality" aria-label="Enlarge Packing a pair of shoes Depth"><span class="panel"><canvas aria-hidden="true" width="320" height="224"></canvas><span class="expand"><svg><use href="#expand"/></svg></span></span><strong>Depth</strong></button><button class="modality" aria-label="Enlarge Packing a pair of shoes Surface normals"><span class="panel"><canvas aria-hidden="true" width="320" height="224"></canvas><span class="expand"><svg><use href="#expand"/></svg></span></span><strong>Surface normals</strong></button><button class="modality" aria-label="Enlarge Packing a pair of shoes Segmentation"><span class="panel"><canvas aria-hidden="true" width="320" height="224"></canvas><span class="expand"><svg><use href="#expand"/></svg></span></span><strong>Segmentation</strong></button><button class="modality" aria-label="Enlarge Packing a pair of shoes Optical flow"><span class="panel"><canvas aria-hidden="true" width="320" height="224"></canvas><span class="expand"><svg><use href="#expand"/></svg></span></span><strong>Optical flow</strong></button>
+</div>
+<div class="scrub"><button type="button" id="motion-shoes-stage2" class="toggle" aria-label="Play Packing a pair of shoes predictions"><svg><use href="#play"/></svg><span>Play</span></button><input class="frame" id="frame-shoes-stage2" type="range" value="1" step="1" min="1" max="8" aria-label="Packing a pair of shoes prediction frame"><output class="time" for="frame-shoes-stage2">Frame 1 / 8</output></div>
+</article>
+<article class="explorer" aria-labelledby="title-bread-stage2" data-fps="2.7777777777777777" data-layout="5" data-stage="2">
+<h5 id="title-bread-stage2">Placing bread in a skillet</h5>
+<div class="prompt"><b>Instruction</b><q>Grab the soft bread and place it inside the skillet for frying food</q></div>
+<div class="streams">
+<video class="sequence" muted playsinline loop preload="none" aria-hidden="true" data-src="assets/predictions/bread-stage2.mp4?v=s2head1" poster="assets/predictions/bread-stage2.jpg?v=s2head1"></video>
+<button class="modality" aria-label="Enlarge Placing bread in a skillet Predicted RGB"><span class="panel"><canvas aria-hidden="true" width="320" height="224"></canvas><span class="expand"><svg><use href="#expand"/></svg></span></span><strong>Predicted RGB</strong></button><button class="modality" aria-label="Enlarge Placing bread in a skillet Depth"><span class="panel"><canvas aria-hidden="true" width="320" height="224"></canvas><span class="expand"><svg><use href="#expand"/></svg></span></span><strong>Depth</strong></button><button class="modality" aria-label="Enlarge Placing bread in a skillet Surface normals"><span class="panel"><canvas aria-hidden="true" width="320" height="224"></canvas><span class="expand"><svg><use href="#expand"/></svg></span></span><strong>Surface normals</strong></button><button class="modality" aria-label="Enlarge Placing bread in a skillet Segmentation"><span class="panel"><canvas aria-hidden="true" width="320" height="224"></canvas><span class="expand"><svg><use href="#expand"/></svg></span></span><strong>Segmentation</strong></button><button class="modality" aria-label="Enlarge Placing bread in a skillet Optical flow"><span class="panel"><canvas aria-hidden="true" width="320" height="224"></canvas><span class="expand"><svg><use href="#expand"/></svg></span></span><strong>Optical flow</strong></button>
+</div>
+<div class="scrub"><button type="button" id="motion-bread-stage2" class="toggle" aria-label="Play Placing bread in a skillet predictions"><svg><use href="#play"/></svg><span>Play</span></button><input class="frame" id="frame-bread-stage2" type="range" value="1" step="1" min="1" max="8" aria-label="Placing bread in a skillet prediction frame"><output class="time" for="frame-bread-stage2">Frame 1 / 8</output></div>
 </article>
 </div>
 </div>

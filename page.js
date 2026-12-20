@@ -266,7 +266,7 @@ realVideos.forEach((v,i)=>v.parentElement.onclick=()=>{
   playVideo(name+" · Rollout "+(i+1)+" · 7×",v.dataset.src,v.currentTime);
 });
 // Every row uses one packed video, so the five modalities share a playback clock.
-const flowColorStrength = 0.20;
+const flowColorStrength = 0.40;
 for(const card of all(".explorer")){
   const area=$(".streams",card);
   const seq=$(".sequence",area);
@@ -300,7 +300,7 @@ for(const card of all(".explorer")){
   function paint(source) {
     tiles.forEach((tile,i)=>drawPanel($("canvas",tile),source,i));
     if(enlarged?.area===area) {
-      drawPanel(enlarged.gtRGB,source,0);
+      drawPanel(enlarged.predictedRGB,source,0);
       drawPanel(enlarged.canvas,source,enlarged.index);
     }
   }
@@ -363,7 +363,7 @@ for(const card of all(".explorer")){
         compare.append(box);
         return canvas;
       };
-      const gtRGB=build(0);
+      const predictedRGB=build(0);
       const paired=index || 1;
       const canvas=build(paired);
       const legend=document.createElement("div");
@@ -376,10 +376,10 @@ for(const card of all(".explorer")){
       const toggle=document.createElement("div");
       toggle.className="compare-tabs";
       toggle.setAttribute("role","group");
-      toggle.setAttribute("aria-label","Compare predictions with ground-truth RGB");
+      toggle.setAttribute("aria-label","Compare predictions with predicted RGB");
       const source=document.createElement("p");
       source.className="spec";
-      source.textContent="Wan · Epoch "+card.dataset.epoch+" · "+gtRGB.width+" × "+gtRGB.height+" per view";
+      source.textContent="KRUG · Stage "+card.dataset.stage+" · "+predictedRGB.width+" × "+predictedRGB.height+" per view";
       const text=$("q",card).cloneNode(true);
       for(const [i,btn] of tiles.entries()){
         if(!i)continue;
@@ -397,9 +397,9 @@ for(const card of all(".explorer")){
         toggle.append(b);
       }
       frame.append(toggle,compare,controls,text,source);
-      enlarged={area,controls,canvas,gtRGB,index:paired};
+      enlarged={area,controls,canvas,predictedRGB,index:paired};
       dialog.classList.add("focus-mode");
-      dialog.style.setProperty("--modal-width",Math.min(1560,2*Math.max(390,gtRGB.width)+78)+"px");
+      dialog.style.setProperty("--modal-width",Math.min(1560,2*Math.max(390,predictedRGB.width)+78)+"px");
       showViewer([dataset,task].join(" · "),frame);
     };
   });

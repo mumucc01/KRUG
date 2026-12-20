@@ -1,0 +1,64 @@
+/* Reserve the final 4:3 lens footprint throughout the opening. */
+.kl-opening,.kl-replay[hidden],.kl-replay .kl-skip-glyph,.kl-replay span {display:none}
+.kl-replay {
+  --control:clamp(34px,7cqw,42px);
+  display:flex;
+  position:absolute;
+  bottom:4%;
+  right:calc(3% + var(--control) + 7px);
+  width:var(--control);
+  height:var(--control);
+  align-items:center;
+  justify-content:center;
+  border:1px solid #ffffff50;
+  border-radius:40px;
+  background:#09181fb0;
+  color:#fff;
+  -webkit-backdrop-filter:blur(9px);
+  backdrop-filter:blur(9px);
+  transition:opacity .2s,background-color .2s;
+}
+.kl-replay svg {width:53%;height:53%;stroke:currentColor;stroke-width:1.85;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.kl-replay:focus-visible {outline:2px solid var(--kl-accent);outline-offset:3px}
+@media(hover:hover) {
+  .kl-lens:not([data-opening]) .kl-frame:not(:hover,:focus-within) .kl-replay {opacity:0}
+}
+@media(prefers-reduced-motion:no-preference) {
+  /* Give WebGL a larger drawing buffer, then align it with the video as it fades in. */
+  [data-opening] .kl-opening {
+    --zoom:1.2;
+    display:block;
+    position:absolute;
+    top:50%;
+    left:50%;
+    width:calc(100% * var(--zoom));
+    height:calc(100% * var(--zoom));
+    transform:translate(calc(-50% + var(--track,0%)),calc(-50% + var(--drop) * (1 - var(--video-in,0))))
+      scale(calc(1 - var(--video-in,0) * (1 - 1 / var(--zoom))));
+    pointer-events:none;
+  }
+  [data-opening] .kl-frame {
+    --drop:clamp(16px,5cqw,34px);
+    overflow:visible;
+    background:transparent;
+    box-shadow:0 12px 36px -16px rgb(17 61 72 / calc(var(--video-in,0)*.25));
+  }
+  [data-opening] .kl-field {overflow:hidden;border-radius:inherit;background-image:url(frame-zero.png);opacity:var(--video-in,0);cursor:pointer}
+  [data-opening] :is(.kl-glass,.kl-label,.kl-layer) {opacity:var(--lens-in,0)}
+  [data-opening] .kl-views {
+    opacity:var(--ui-in,0);
+    transform:translateY(calc((1 - var(--ui-in,0))*12px));
+  }
+  [data-opening] .kl-views:focus-within {opacity:1}
+  [data-opening] .kl-replay {width:auto;gap:6px;padding:0 11px 0 14px;font-size:clamp(11px,2.42cqw,14px);font-weight:550}
+  [data-opening] :is(.kl-play,.kl-replay) {color:var(--hero-ink);background:rgb(255 255 255 / .75);border-color:#23475221}
+  [data-opening] :is(.kl-replay .kl-skip-glyph,.kl-replay span) {display:block}
+  [data-opening] .kl-replay .kl-skip-glyph {width:15px;height:15px}
+  [data-opening] .kl-again-glyph {display:none}
+  [data-opening] :is(.kl-play,.kl-replay) {
+    transform:translateY(calc((1 - var(--video-in,0)) * (var(--drop) + 34px)));
+  }
+  .stage:has([data-opening]) .aside {opacity:0}
+}
+.stage .aside {transition:opacity .3s}
+.kl-frame :is(.kl-replay,.kl-play):hover {background:var(--kl-accent);color:white}
