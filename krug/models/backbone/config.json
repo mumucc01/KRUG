@@ -1,0 +1,1 @@
+{"dim":3072,"eps":0.000001,"ffn_dim":14336,"freq_dim":256,"in_dim":48,"model_type":"ti2v","num_heads":24,"num_layers":30,"out_dim":48,"text_len":512}
