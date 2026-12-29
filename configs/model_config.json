@@ -1,0 +1,81 @@
+{
+  "architecture": "wam_va",
+  "joint_attention_mode": "full_bidirectional",
+  "common": {
+    "action_dim": 14,
+    "state_dim": 14,
+    "num_video_frames": 8,
+    "video_height": 352,
+    "video_width": 320,
+    "vae_latent_shape": [
+      48,
+      3,
+      22,
+      20
+    ],
+    "video_token_grid": [
+      3,
+      11,
+      10
+    ],
+    "global_downsample_rate": 3,
+    "video_action_freq_ratio": 2,
+    "source_fps": 16.6666666667,
+    "action_chunk_size": 16
+  },
+  "model": {
+    "use_understanding": false,
+    "wan": {
+      "backbone": "Wan2.2-TI2V-5B",
+      "precision": "bfloat16"
+    },
+    "loss_weights": {
+      "video_loss_weight": 1.0,
+      "action_loss_weight": 1.0
+    },
+    "ema": {
+      "enabled": true,
+      "decay": 0.999
+    }
+  },
+  "action_expert": {
+    "mode": "compact",
+    "hidden_size": 1024,
+    "ffn_dim_multiplier": 4,
+    "norm_eps": 1e-05
+  },
+  "what_distillation": {
+    "applies_to": "paired_multimodal_samples",
+    "loss": "mean_squared_l2_distance_between_unit_normalized_readouts",
+    "lambda_what_max": 0.05,
+    "warmup": {
+      "schedule": "linear",
+      "initial_weight": 0.0,
+      "warmup_steps": 2000
+    },
+    "rgb_only_weight": 0.0
+  },
+  "inference": {
+    "input_color_order": "RGB",
+    "task_id": 0,
+    "num_inference_timesteps": 10,
+    "video_shift": 5.0,
+    "action_shift": 5.0,
+    "prompt_prefix": "The whole scene is in a realistic, industrial art style with three views: a fixed rear camera, a movable left arm camera, and a movable right arm camera. The aloha robot is currently performing the following task: ",
+    "state_input": "raw_qpos",
+    "action_target": "raw_qpos"
+  },
+  "training": {
+    "task_probabilities": [4, 2, 2, 2, 2],
+    "learning_rate": 5e-05,
+    "backbone_learning_rate": 1e-05,
+    "optimizer_betas": [
+      0.9,
+      0.95
+    ],
+    "weight_decay": 0.01,
+    "gradient_clip_norm": 0.5,
+    "state_dropout_probability": 0.5,
+    "action_self_kv_dropout_probability": 0.1
+  }
+}
